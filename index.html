@@ -3,3348 +3,451 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>LEVEL UP Gaming Store</title>
+<meta name="theme-color" content="#050805">
+<title>LEVEL UP | Gaming Store</title>
 <meta name="description" content="LEVEL UP Gaming Store - ألعاب Xbox واشتراكات Game Pass وبطاقات رقمية في الأردن.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--red:#e31b23;--gold:#d9b66d;--bg:#090909;--card:#171717}
+:root{
+ --bg:#050705;--panel:#0c110d;--panel2:#111a13;--line:#1c3021;
+ --green:#9cff00;--green2:#55d900;--white:#f7faf6;--muted:#9ca79d;
+ --danger:#ed4545;--radius:18px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:0}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1150px,92%);margin:auto}
-header{padding:18px 0;border-bottom:1px solid #292929;background:#0d0d0d}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:1px;
-color:#f5f7f5;
-text-shadow:0 0 8px #39ff7225;
+button{cursor:pointer}
+.container{width:min(1240px,94%);margin:auto}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(5,7,5,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:27px;font-weight:1000;letter-spacing:1px;white-space:nowrap}
+.brand span{color:var(--green);text-shadow:0 0 18px #9cff0066}
+.brand small{display:block;text-align:center;font-size:9px;letter-spacing:4px;color:#b7c1b8;margin-top:-2px}
+.desktop-nav{display:flex;align-items:center;gap:6px}
+.desktop-nav a{padding:11px 13px;border-radius:11px;color:#c9d1ca;font-size:13px}
+.desktop-nav a:hover,.desktop-nav a.active{background:#142117;color:var(--green)}
+.header-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:42px;height:42px;border-radius:13px;border:1px solid #29432d;background:#101810;color:white;display:grid;place-items:center;font-size:19px;position:relative}
+.cart-count{position:absolute;top:-6px;right:-5px;background:var(--green);color:#081006;border-radius:20px;min-width:19px;height:19px;padding:0 5px;font-size:11px;font-weight:900;display:grid;place-items:center}
+.hero{padding:16px 0 10px}
+.hero-card{height:clamp(190px,34vw,390px);position:relative;overflow:hidden;border-radius:22px;border:1px solid #243d29;background:#101810}
+.hero-card img{width:100%;height:100%;object-fit:cover;display:block;opacity:.83}
+.hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,4vw,42px);background:linear-gradient(0deg,#020602dc,transparent 75%)}
+.hero-overlay h1{font-size:clamp(25px,5vw,48px);margin:0 0 8px;font-weight:1000}
+.hero-overlay h1 span{color:var(--green)}
+.hero-overlay p{color:#d5ddd5;margin:0 0 15px;max-width:490px;line-height:1.7;font-size:clamp(12px,2vw,16px)}
+.primary-btn{border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(120deg,#b5ff39,#6ee000);color:#091006;font-weight:900;box-shadow:0 5px 22px #8bff0035}
+.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.slider-dots i{width:9px;height:9px;border-radius:50%;background:#7d887e}
+.slider-dots i:first-child{background:var(--green)}
+.section{padding:20px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-head h2{font-size:21px;margin:0;font-weight:900}
+.section-head h2 span{color:var(--green)}
+.section-head a{font-size:12px;color:var(--green)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category-card{min-height:112px;border:1px solid #1d3222;border-radius:18px;background:linear-gradient(145deg,#101a12,#080c09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:white;transition:.2s}
+.category-card:hover,.category-card.active{border-color:var(--green);box-shadow:0 0 20px #9cff001b;transform:translateY(-2px)}
+.category-icon{font-size:30px;color:var(--green);line-height:1}
+.category-card strong{font-size:13px}
+.offer-feature{display:grid;grid-template-columns:190px 1fr 48px;gap:16px;align-items:center;padding:12px;border:1px solid #1e3924;border-radius:20px;background:linear-gradient(110deg,#0c160e,#080b08)}
+.offer-feature img{width:100%;height:120px;object-fit:cover;border-radius:14px;background:#102012}
+.offer-feature h3{font-size:17px;margin:0 0 8px}
+.offer-feature p{margin:0 0 7px;color:var(--green);font-weight:800}
+.offer-price{font-size:25px;color:var(--green);font-weight:1000}
+.round-arrow{width:38px;height:38px;border-radius:50%;border:1px solid #416b37;background:#101a11;color:var(--green);font-size:22px}
+.catalog-tools{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:15px 0}
+.control{width:100%;min-height:46px;border:1px solid #263b2a;border-radius:12px;background:#0d130e;color:white;padding:10px 13px;outline:none}
+.control:focus{border-color:var(--green);box-shadow:0 0 0 2px #9cff0020}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product-card{min-width:0;overflow:hidden;border:1px solid #1c3021;border-radius:17px;background:linear-gradient(160deg,#111a13,#090c09);display:flex;flex-direction:column;transition:.2s}
+.product-card:hover{transform:translateY(-4px);border-color:#6fae32;box-shadow:0 12px 25px #0008}
+.product-image{height:175px;background:#0c120d;position:relative;display:grid;place-items:center}
+.product-image img{width:100%;height:100%;object-fit:contain;padding:8px}
+.discount-badge{position:absolute;top:9px;right:9px;background:#ed3d4b;color:#fff;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:900}
+.favorite-btn{position:absolute;top:9px;left:9px;width:32px;height:32px;border:1px solid #496044;border-radius:50%;background:#071008d9;color:white;font-size:17px}
+.favorite-btn.active{color:#ff6685}
+.product-info{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1}
+.product-info h3{font-size:14px;line-height:1.5;margin:0;min-height:40px}
+.product-desc{font-size:11px;line-height:1.6;color:var(--muted);min-height:34px}
+.product-tag{font-size:10px;color:var(--green);background:#172319;border:1px solid #29412b;border-radius:7px;padding:4px 7px;width:max-content}
+.price-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.price{font-size:18px;font-weight:1000;color:var(--green)}
+.old-price{font-size:11px;color:#788078;text-decoration:line-through}
+.add-btn{border:0;border-radius:10px;background:linear-gradient(120deg,#aaff22,#63d600);color:#081006;font-size:12px;font-weight:1000;padding:10px;margin-top:4px}
+.empty{grid-column:1/-1;text-align:center;padding:35px 15px;background:#0e140f;border:1px solid var(--line);border-radius:15px;color:#b9c2ba}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust-item{text-align:center;padding:16px 8px;border:1px solid var(--line);border-radius:14px;background:#0c120d;color:#d7dfd7;font-size:12px}
+.trust-item b{display:block;color:var(--green);font-size:22px;margin-bottom:6px}
+.payments{border:1px solid var(--line);border-radius:16px;padding:18px;background:#0b110c;text-align:center;color:#c6d0c7;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:25px 0 105px;color:#849087;text-align:center;font-size:12px}
+footer strong{color:var(--green)}
+.bottom-nav{display:none}
+.overlay{position:fixed;inset:0;background:#000a;z-index:1200;display:none}
+.drawer{position:fixed;z-index:1201;top:0;bottom:0;right:0;width:min(420px,92vw);background:#0b100c;border-left:1px solid #29432d;transform:translateX(110%);transition:.25s;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-head,.drawer-foot{padding:17px;border-bottom:1px solid var(--line)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:19px;margin:0}
+.close-btn{border:1px solid #334737;background:#151d16;color:#fff;border-radius:9px;padding:8px 12px}
+.drawer-items{overflow:auto;flex:1;padding:12px}
+.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid #202c22;align-items:center}
+.cart-row img{width:65px;height:60px;object-fit:contain;background:#111a12;border-radius:9px}
+.cart-row strong{font-size:12px}
+.cart-row small{display:block;color:var(--green);margin-top:5px}
+.qty-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qty-controls button{background:#1b281c;color:white;border:1px solid #38543b;border-radius:7px;width:25px;height:25px}
+.remove-btn{background:none;border:0;color:#ff6873;font-size:17px}
+.drawer-foot{border-top:1px solid var(--line);border-bottom:0}
+.total-line{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:900}
+.total-line strong{color:var(--green)}
+.checkout-btn{width:100%;border:0;border-radius:12px;background:linear-gradient(120deg,#b5ff39,#6ee000);color:#081006;padding:14px;font-weight:1000}
+.modal{position:fixed;inset:0;z-index:1300;background:#000c;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-card{width:min(470px,100%);max-height:92vh;overflow:auto;background:#0e150f;border:1px solid #38543b;border-radius:20px;padding:20px}
+.modal-card h2{margin:0 0 8px;color:var(--green)}
+.modal-card p{color:#b9c4ba;font-size:13px;line-height:1.7}
+.payment-box{background:#172319;border:1px solid #38543b;border-radius:13px;padding:14px;margin:12px 0;text-align:center}
+.payment-amount{font-size:27px;font-weight:1000;color:var(--green)}
+.copy-btn{border:1px solid #456c3d;background:#111b12;color:var(--green);padding:9px 12px;border-radius:9px;margin-top:9px}
+.file-input{width:100%;padding:12px;background:#101810;border:1px dashed #496349;border-radius:10px;color:#ddd}
+@media(max-width:950px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.desktop-nav{display:none}}
+@media(max-width:650px){
+ .header-inner{height:66px}.brand{font-size:23px}.brand small{font-size:8px}
+ .hero-card{height:205px;border-radius:17px}.hero-overlay{padding:17px}
+ .hero-overlay h1{font-size:25px}.hero-overlay p{font-size:11px;max-width:85%}
+ .section{padding:15px 0}.section-head h2{font-size:18px}
+ .categories{gap:8px}.category-card{min-height:88px;border-radius:14px;gap:7px}
+ .category-icon{font-size:25px}.category-card strong{font-size:10px}
+ .offer-feature{grid-template-columns:100px 1fr 32px;gap:9px;padding:9px}
+ .offer-feature img{height:92px}.offer-feature h3{font-size:12px}
+ .offer-feature p{font-size:11px}.offer-price{font-size:20px}
+ .round-arrow{width:30px;height:30px;font-size:18px}
+ .catalog-tools{grid-template-columns:1fr 1fr;gap:8px}
+ .catalog-tools input{grid-column:1/-1;grid-row:1}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-image{height:125px}.product-info{padding:8px;gap:6px}
+ .product-info h3{font-size:12px;min-height:36px}
+ .product-desc{font-size:10px;min-height:30px}
+ .price{font-size:16px}.add-btn{font-size:11px;padding:9px 5px}
+ .trust-grid{gap:7px}.trust-item{font-size:10px;padding:12px 4px}
+ .trust-item b{font-size:19px}
+ .bottom-nav{position:fixed;z-index:1100;bottom:0;right:0;left:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#080c09f5;border-top:1px solid #263b2a;box-shadow:0 -8px 24px #0009}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#b8c1b9;font-size:19px}
+ .bottom-nav small{font-size:9px;font-weight:800}
+ .bottom-nav a.active{color:var(--green)}
+ body{padding-bottom:75px}
+ footer{padding-bottom:95px}
 }
-.logo span{
-color:#39ff72;
-text-shadow:0 0 7px #39ff72,0 0 15px #39ff7255;
-}
-.nav a{background:#202020;padding:10px 15px;border-radius:9px;font-size:14px}
-.hero{
-  position:relative;
-  overflow:hidden;
-  padding:85px 18px 75px;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 20%,rgba(190,25,35,.35),transparent 55%),
-    radial-gradient(ellipse at 15% 80%,rgba(201,155,70,.12),transparent 45%),
-    linear-gradient(145deg,#170707 0%,#090909 55%,#160808 100%);
-  border-bottom:1px solid rgba(217,182,109,.25);
-  box-shadow:inset 0 -35px 65px rgba(0,0,0,.5);
-}
-.hero h1{font-size:clamp(32px,7vw,58px);margin:0 0 15px;font-weight:900}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#ccc;line-height:1.9;max-width:650px;margin:0 auto 22px}
-.hero-btn{display:inline-block;background:var(--red);padding:13px 28px;border-radius:9px;font-weight:bold}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto}
-.feature{background:#151515;border:1px solid #292929;padding:16px;border-radius:12px;text-align:center;color:#ddd;font-size:14px}
-.section{padding:25px 0 45px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.section-head h2{margin:0;font-size:25px}
-.section-head h2 span{color:var(--gold)}
-.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0}
-.search,.filter{width:100%;background:#171717;border:1px solid #333;color:white;padding:13px;border-radius:9px;font-size:15px}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.product{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #303030;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.product img{width:100%;height:205px;object-fit:cover;background:#222}
-.product-body{padding:15px;display:flex;flex-direction:column;flex:1}
-.product h3{font-size:19px;margin:0 0 9px}
-.desc{color:#aaa;font-size:13px;line-height:1.7;min-height:40px}
-.category-tag{display:inline-block;background:#30221a;color:var(--gold);padding:5px 9px;border-radius:6px;font-size:11px;margin:8px 0;width:max-content}
-.price-row{display:flex;align-items:center;gap:9px;margin:12px 0}
-.price{font-size:23px;font-weight:900;color:var(--gold)}
-.old-price{font-size:14px;color:#888;text-decoration:line-through}
-.discount-note{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,#9f1018,#e32630);color:#fff;font-size:12px;font-weight:800;padding:9px 11px;margin:2px 0 12px;border:1px solid #ff5961;border-radius:8px;box-shadow:0 4px 14px #e31b2328}.discount-countdown{font-variant-numeric:tabular-nums;letter-spacing:.5px;white-space:nowrap}
-.buy{display:block;text-align:center;background:var(--red);color:#f5dda2;padding:12px;border-radius:8px;}
-.buy:hover{background:#b90f16}
-.empty-state{grid-column:1/-1;text-align:center;padding:35px;color:#bbb;background:#151515;border-radius:12px}
-.trust-strip{margin-top:22px;padding:17px;background:#171717;border:1px solid #333;border-radius:12px;text-align:center;color:#ccc;line-height:1.8}
-footer{border-top:1px solid #292929;padding:25px 0;text-align:center;color:#888;font-size:13px}
-footer strong{color:var(--gold)}
-@media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}}
-@media(max-width:520px){.products{grid-template-columns:1fr 1fr;gap:9px}.product img{height:145px}.product-body{padding:10px}.product h3{font-size:15px}.price{font-size:18px}.desc{font-size:12px}.features{gap:7px}.feature{font-size:11px;padding:12px 5px}.section-head h2{font-size:21px}}
- .discount-note{
-display:inline-flex!important;
-width:max-content;
-max-width:100%;
-align-items:center;
-background:#e31b23!important;
-color:#fff!important;
-border:1px solid #ff5961!important;
-border-radius:7px;
-padding:6px 9px;
-margin:4px 0 8px;
-font-size:11px;
-font-weight:bold;
- }
- 
-/* LEVEL UP - Premium Xbox Cards V2 */
-
-.products {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.product {
-  border: 1px solid #285438;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #151c17, #080b09);
-  box-shadow: 0 0 8px #39ff7215;
-  transition: all .3s ease;
-}
-
-.product img {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  height: auto;
-  object-fit: contain;
-  padding: 4px;
-  background: #101a13;
-  border: 1px solid #244a30;
-  border-radius: 10px;
-}
-
-.product:hover,
-.product:active,
-.product:focus-within {
-  transform: scale(1.025);
-  border-color: #39ff72;
-  box-shadow:
-    0 0 10px #39ff72,
-    0 0 25px #39ff7255,
-    inset 0 0 15px #39ff7215;
-}
-
-.product h3 {
-  color: #fff;
-  line-height: 1.5;
-}
-
-.product .price {
-  color: #f0cf7d;
-  text-shadow: 0 0 8px #e4c47735;
-}
-
-.buy {
-  background: linear-gradient(120deg, #087b32, #25d95d);
-  border: 1px solid #39ff72;
-  box-shadow: 0 0 10px #39ff7230;
-}
-
-.buy:hover {
-  box-shadow: 0 0 20px #39ff7280;
-}
-
-@media(max-width:800px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-
-@media(max-width:520px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .product img {
-    aspect-ratio: 2 / 3;
-  }
-
-  .product-body {
-    padding: 10px;
-  }
-}
-
-/* LEVEL UP - Xbox Inspired Game Cards */
-
-.products {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.product {
-  position: relative;
-  background: linear-gradient(145deg,#18120d,#090909 65%,#21170d);
-  border: 1px solid #66502b;
-  border-radius: 13px;
-  overflow: hidden;
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  height: auto;
-  object-fit: contain;
-  padding: 5px;
-  background: radial-gradient(ellipse, #202c22, #090b09);
-  border: 1px solid #263c2b;
-  border-radius: 10px;
-  transition: filter .3s ease;
-}
-
-/* Neon Xbox lighting */
-.product:hover,
-.product:focus-within {
-  transform: translateY(-5px);
-  border-color: #d8b56d;
-box-shadow:0 0 8px #d8b56d60,0 0 22px #d8b56d40,0 0 40px #d8b56d20;
-}
-
-.product:hover img,
-.product:focus-within img {
-  filter: drop-shadow(0 0 7px #39ff7270);
-}
-
-.product h3 {
-  color: #fff;
-}
-
-.product .price {
-  color: #e4c477;
-}
-
-.buy {
-  background:linear-gradient(120deg,#c8102e,#ed1c24);
-  color: white;
-  transition: .25s;
-}
-
-.buy:hover {
- background: #a80f20;
- box-shadow: 0 0 18px #d8b56d80;
- transform: translateY(-2px);
-}
-  
-@media(max-width:800px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-
-@media(max-width:520px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .product img {
-    aspect-ratio: 2 / 3;
-    height: auto;
-    padding: 3px;
-  }
-}
-/* LEVEL UP - Compact Xbox Store Cards */
-
-.product img {
-  display:block;
-  width:100%;
-  height:115px;
-  aspect-ratio:16/9;
-  object-fit:cover;
-  padding:0;
-  border-radius:10px 10px 0 0;
-}
-
-.products {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.product {
-  border-radius: 15px;
-}
-
-@media(max-width:520px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-}
- 
-/* LEVEL UP - Compact Product Cards */
-
-.products {
-  gap: 10px;
-}
-
-.product {
-  border-radius: 12px;
-}
-
-.product img {
-  aspect-ratio: 16 / 9;
-}
-
-.product-body {
-  padding: 9px;
-}
-
-.product h3 {
-  font-size: 14px;
-  margin-bottom: 6px;
-  line-height: 1.4;
-}
-
-.desc {
-  font-size: 11px;
-  min-height: 30px;
-}
-
-.category-tag {
-  font-size: 10px;
-  padding: 4px 7px;
-  margin: 5px 0;
-}
-
-.price-row {
-  margin: 7px 0;
-}
-
-.price {
-  font-size: 17px;
-}
-
-.old-price {
-  font-size: 11px;
-}
-
-.buy {
-  padding: 8px 10px;
-  font-size: 13px;
-  border-radius: 7px;
-  min-height: 36px;
-}
-
-.discount-note {
-  font-size: 10px;
-  padding: 5px 7px;
-  margin: 3px 0 7px;
-}
-
-@media(max-width:520px) {
-  .products {
-    gap: 9px;
-  }
-
-  .product-body {
-    padding: 8px;
-  }
-
-  .product h3 {
-    font-size: 13px;
-  }
-
-  .price {
-    font-size: 16px;
-  }
-
-  .buy {
-    font-size: 12px;
-    padding: 7px;
-  }
-  }
-/* LEVEL UP - Compact Cards */
-.products{
-  gap:9px !important;
-}
-
-.product{
-  border-radius:10px !important;
-}
-
-.product img{
-  height:105px !important;
-  aspect-ratio:16/9 !important;
-  object-fit:cover !important;
-  padding:0 !important;
-}
-
-.product-body{
-  padding:8px !important;
-}
-
-.product h3{
-  font-size:13px !important;
-  margin:5px 0 !important;
-}
-
-.desc{
-  font-size:10px !important;
-  min-height:25px !important;
-}
-
-.category-tag{
-  font-size:9px !important;
-  padding:3px 6px !important;
-}
-
-.price{
-  font-size:15px !important;
-}
-
-.buy{
-  padding:8px !important;
-  font-size:12px !important;
-  min-height:34px !important;
-  border-radius:7px !important;
-}
-     /* LEVEL UP MOBILE FIX */
-@media(max-width:1200px){
-
-.products{
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:10px !important;
-}
-
-.product{
-  min-width:0 !important;
-  border-radius:12px !important;
-}
-
-.product img{
-  width:100% !important;
-  height:110px !important;
-  max-height:110px !important;
-  object-fit:cover !important;
-  padding:0 !important;
-}
-
-.product-body{
-  padding:9px !important;
-}
-
-.product h3{
-  font-size:13px !important;
-}
-
-.buy{
-  width:100% !important;
-  min-height:36px !important;
-  font-size:12px !important;
-  padding:8px !important;
-}
-}/* LEVEL UP - Mobile Compact Cards */
-@media(max-width:700px){
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
-  }
-
-  .product{
-    min-width:0 !important;
-    border-radius:12px !important;
-  }
-
-  .product img{
-    height:105px !important;
-    max-height:105px !important;
-    aspect-ratio:16/9 !important;
-    object-fit:cover !important;
-    padding:0 !important;
-  }
-
-  .product-body{
-    padding:8px !important;
-  }
-
-  .product h3{
-    font-size:13px !important;
-  }
-
-  .buy{
-    width:100% !important;
-    min-height:34px !important;
-    font-size:12px !important;
-  }
-  }
-/* LEVEL UP - Mobile Final Fix */
-@media screen and (max-width:700px){
-  .wrap{
-    width:94% !important;
-    margin:auto !important;
-  }
-
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
-  }
-
-  .product{
-    min-width:0 !important;
-    border-radius:12px !important;
-  }
-
-  .product img{
-    width:100% !important;
-    height:115px !important;
-    aspect-ratio:16/9 !important;
-    object-fit:cover !important;
-  }
-
-  .product-body{
-    padding:8px !important;
-  }
-
-  .product h3{
-    font-size:13px !important;
-  }
-
-  .desc{
-    font-size:10px !important;
-  }
-
-  .buy{
-    width:100% !important;
-    min-height:36px !important;
-    font-size:12px !important;
-  }
-  }
-  /* LEVEL UP - Royal Mobile Design */
-@media(max-width:700px){
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:8px !important;
-  }
-
-  .product{
-    border:1px solid #b99a55 !important;
-    border-radius:10px !important;
-    background:linear-gradient(145deg,#191919,#080808) !important;
-    box-shadow:0 0 8px #d9b66d20 !important;
-  }
-
-  .product:hover,
-  .product:active,
-  .product:focus-within{
-    border-color:#d9b66d !important;
-    box-shadow:0 0 12px #d9b66d35 !important;
-    transform:none !important;
-  }
-
-  .product img{
-    height:95px !important;
-    max-height:95px !important;
-    object-fit:cover !important;
-  }
-
-  .product-body{
-    padding:7px !important;
-  }
-
-  .product h3{
-    font-size:12px !important;
-  }
-
-  .desc{
-    font-size:10px !important;
-    min-height:30px !important;
-  }
-
-  .price{
-    font-size:14px !important;
-  }
-
-  .buy{
-    background:linear-gradient(120deg,#a90d17,#ed1c2b) !important;
-    color:#fff !important;
-    border:1px solid #d9b66d !important;
-    box-shadow:none !important;
-    padding:8px 3px !important;
-    font-size:11px !important;
-  }
-}
-@media(max-width:700px){
-  .product{
-    min-width:0 !important;
-    min-height:0 !important;
-    height:auto !important;
-  }
-
-  .product img{
-    width:100% !important;
-    height:95px !important;
-    display:block !important;
-  }
-
-  .product-body{
-    min-width:0 !important;
-    flex:1 !important;
-    display:flex !important;
-    flex-direction:column !important;
-  }
-
-  .product h3,
-  .desc,
-  .category-tag{
-    max-width:100% !important;
-    overflow-wrap:anywhere !important;
-    word-break:normal !important;
-  }
-
-  .desc{
-    min-height:0 !important;
-    line-height:1.5 !important;
-  }
-
-  .price-row{
-    margin-top:auto !important;
-    flex-wrap:wrap !important;
-  }
-
-  .buy{
-    margin-top:6px !important;
-  }
-}
-@media(max-width:700px){
-  .products{
-    align-items:start !important;
-    grid-auto-rows:auto !important;
-  }
-
-  .product{
-    align-self:start !important;
-    height:auto !important;
-  }
-
-  .product-body{
-    flex:0 0 auto !important;
-  }
-
-  .price-row{
-    margin-top:12px !important;
-  }
-}
-/* LEVEL UP 3D HERO */
-.hero{
-  position:relative !important;
-  padding:0 !important;
-  height:auto !important;
-  aspect-ratio:16/9 !important;
-  background:
-    #050805
-    url("a_cinematic_futuristic_high_end_3d_gaming_banner.png")
-    center center / 100% 100% no-repeat !important;
-  border-bottom:1px solid #39ff72 !important;
-  box-shadow:0 8px 30px #39ff7220 !important;
-  margin-bottom:10px !important;
-}
-
-.hero h1,
-.hero p{
-  display:none !important;
-}
-
-.hero .wrap{
-  height:100% !important;
-  display:flex !important;
-  justify-content:center !important;
-  align-items:flex-end !important;
-}
-
-.hero-btn{
-  transform:translateY(58px);
-  background:linear-gradient(135deg,#087b32,#25d95d) !important;
-  color:#fff !important;
-  border:1px solid #39ff72 !important;
-  box-shadow:0 0 15px #39ff7260 !important;
-  padding:12px 30px !important;
-  border-radius:10px !important;
-  font-weight:bold !important;
-}
-
-@media(max-width:700px){
-  .hero{
-    aspect-ratio:16/9 !important;
-    margin-bottom:10px !important;
-  }
-}
-/* LEVEL UP - Neon Product Cards */
-@media(max-width:700px){
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:9px !important;
-  }
-
-  .product{
-    border:1px solid #39ff72 !important;
-    border-radius:12px !important;
-    background:linear-gradient(145deg,#142018,#080b09) !important;
-    box-shadow:0 0 9px #39ff7240 !important;
-    overflow:hidden !important;
-  }
-
-  .product img{
-    height:112px !important;
-    max-height:112px !important;
-    object-fit:cover !important;
-    border-bottom:1px solid #39ff72 !important;
-  }
-
-  .product-body{
-    padding:8px !important;
-  }
-
-  .product h3{
-    font-size:12px !important;
-    line-height:1.4 !important;
-  }
-
-  .desc{
-    font-size:10px !important;
-    line-height:1.5 !important;
-  }
-
-  .category-tag{
-    background:#17251b !important;
-    border:1px solid #287d42 !important;
-    color:#e5c779 !important;
-  }
-
-  .price{
-    color:#e8ca79 !important;
-    text-shadow:0 0 8px #d9b66d40 !important;
-  }
-
-  .buy{
-    border:1px solid #39ff72 !important;
-    box-shadow:0 0 8px #39ff7240 !important;
-  }
-}
-/* LEVEL UP - Small Equal Game Cards */
-@media(max-width:700px){
-
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:8px !important;
-    align-items:stretch !important;
-  }
-
-  .product{
-    height:100% !important;
-    min-width:0 !important;
-    display:flex !important;
-    flex-direction:column !important;
-  }
-
-  .product img{
-    height:85px !important;
-    max-height:85px !important;
-    padding:0 !important;
-    border-radius:0 !important;
-  }
-
-  .product-body{
-    padding:6px !important;
-    flex:1 !important;
-    display:flex !important;
-    flex-direction:column !important;
-  }
-
-  .product h3{
-    font-size:10px !important;
-    line-height:1.35 !important;
-    min-height:27px !important;
-    margin-bottom:5px !important;
-  }
-
-  .desc{
-    font-size:9px !important;
-    line-height:1.35 !important;
-    min-height:0 !important;
-    display:-webkit-box !important;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden !important;
-  }
-
-  .category-tag{
-    font-size:8px !important;
-    padding:3px 5px !important;
-    margin:5px 0 !important;
-    max-width:100% !important;
-  }
-
-  .price-row{
-    margin-top:auto !important;
-    margin-bottom:6px !important;
-    gap:3px !important;
-  }
-
-  .price{
-    font-size:12px !important;
-  }
-
-  .old-price{
-    font-size:9px !important;
-  }
-
-  .discount-note{
-    width:100% !important;
-    max-width:100% !important;
-    display:flex !important;
-    flex-wrap:wrap !important;
-    padding:5px 3px !important;
-    margin:4px 0 6px !important;
-    font-size:9px !important;
-    line-height:1.3 !important;
-    text-align:center !important;
-  }
-
-  .discount-countdown{
-    white-space:normal !important;
-    font-size:9px !important;
-  }
-
-  .buy{
-    min-height:30px !important;
-    padding:6px 2px !important;
-    font-size:10px !important;
-    margin-top:5px !important;
-  }
-}
-/* LEVEL UP - Premium Compact Game Cards */
-@media(max-width:700px){
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:8px !important;
-    align-items:stretch !important;
-  }
-
-  .product{
-    position:relative !important;
-    min-width:0 !important;
-    border:1px solid #39ff72 !important;
-    border-radius:13px !important;
-    overflow:hidden !important;
-    background:linear-gradient(160deg,#151b17,#080908) !important;
-    box-shadow:0 0 9px #39ff7230 !important;
-  }
-
-  .product img{
-    width:100% !important;
-    height:105px !important;
-    object-fit:cover !important;
-    padding:0 !important;
-    border:0 !important;
-    border-radius:0 !important;
-  }
-
-  .product-body{
-    padding:7px !important;
-    min-width:0 !important;
-  }
-
-  .product h3{
-    font-size:11px !important;
-    line-height:1.4 !important;
-  }
-
-  .desc{
-    font-size:9px !important;
-    line-height:1.4 !important;
-    min-height:0 !important;
-  }
-
-  .category-tag{
-    font-size:8px !important;
-    padding:3px 5px !important;
-  }
-
-  .price-row{
-    gap:4px !important;
-    margin:8px 0 !important;
-    flex-wrap:wrap !important;
-  }
-
-  .price{
-    font-size:13px !important;
-  }
-
-  .old-price{
-    font-size:9px !important;
-  }
-
-  .discount-note{
-    position:absolute !important;
-    top:7px !important;
-    right:7px !important;
-    z-index:2 !important;
-    width:auto !important;
-    max-width:calc(100% - 14px) !important;
-    display:flex !important;
-    flex-direction:column !important;
-    gap:3px !important;
-    padding:5px 7px !important;
-    margin:0 !important;
-    font-size:9px !important;
-    border-radius:8px !important;
-  }
-
-  .discount-countdown{
-    font-size:8px !important;
-  }
-
-  .buy{
-    min-height:30px !important;
-    padding:6px 2px !important;
-    font-size:10px !important;
-  }
-}
-/* LEVEL UP - Extra Small Premium Cards */
-@media(max-width:700px){
-
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:6px !important;
-  }
-
-  .product{
-    border:1px solid #287d42 !important;
-    border-radius:9px !important;
-    box-shadow:0 0 5px #39ff7220 !important;
-  }
-
-  .product img{
-    height:75px !important;
-    max-height:75px !important;
-  }
-
-  .product-body{
-    padding:5px !important;
-  }
-
-  .product h3{
-    font-size:10px !important;
-    line-height:1.3 !important;
-    margin:3px 0 !important;
-  }
-
-  .desc{
-    font-size:8px !important;
-    line-height:1.3 !important;
-  }
-
-  .category-tag{
-    font-size:7px !important;
-    padding:2px 4px !important;
-    margin:3px 0 !important;
-  }
-
-  .price-row{
-    margin:5px 0 !important;
-  }
-
-  .price{
-    font-size:11px !important;
-  }
-
-  .old-price{
-    font-size:8px !important;
-  }
-
-  .discount-note{
-    top:5px !important;
-    right:5px !important;
-    padding:3px 5px !important;
-    font-size:8px !important;
-    border-radius:5px !important;
-    line-height:1.2 !important;
-  }
-
-  .discount-countdown{
-    font-size:8px !important;
-  }
-
-  .buy{
-    min-height:26px !important;
-    padding:4px 2px !important;
-    font-size:9px !important;
-  }
-}
-/* LEVEL UP - Black White Neon Green Final Design */
-@media(max-width:700px){
-
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:7px !important;
-    align-items:stretch !important;
-  }
-
-  .product{
-    background:#080a09 !important;
-    border:1px solid #39ff72 !important;
-    border-radius:9px !important;
-    box-shadow:0 0 6px #39ff7225 !important;
-    overflow:hidden !important;
-  }
-
-  .product img{
-    height:78px !important;
-    max-height:78px !important;
-    width:100% !important;
-    object-fit:cover !important;
-    border-bottom:1px solid #39ff72 !important;
-  }
-
-  .product-body{
-    padding:6px !important;
-  }
-
-  .product h3{
-    color:#fff !important;
-    font-size:10px !important;
-    line-height:1.35 !important;
-    min-height:26px !important;
-  }
-
-  .desc{
-    color:#c5c5c5 !important;
-    font-size:8px !important;
-    line-height:1.35 !important;
-  }
-
-  .category-tag{
-    background:#101a13 !important;
-    color:#fff !important;
-    border:1px solid #287d42 !important;
-    font-size:8px !important;
-    padding:3px 4px !important;
-  }
-
-  .price{
-    color:#39ff72 !important;
-    font-size:12px !important;
-    text-shadow:0 0 7px #39ff7250 !important;
-  }
-
-  .old-price{
-    color:#888 !important;
-    font-size:8px !important;
-  }
-
-  .discount-note{
-    position:static !important;
-    display:flex !important;
-    flex-direction:column !important;
-    width:100% !important;
-    background:#101a13 !important;
-    color:#fff !important;
-    border:1px solid #39ff72 !important;
-    border-radius:5px !important;
-    padding:4px !important;
-    margin:5px 0 !important;
-    font-size:8px !important;
-    text-align:center !important;
-  }
-
-  .discount-countdown{
-    color:#39ff72 !important;
-    font-size:9px !important;
-    white-space:normal !important;
-  }
-
-  .buy{
-    background:#39ff72 !important;
-    color:#050805 !important;
-    border:1px solid #39ff72 !important;
-    border-radius:6px !important;
-    min-height:27px !important;
-    padding:5px 2px !important;
-    font-size:9px !important;
-    font-weight:bold !important;
-    box-shadow:0 0 7px #39ff7240 !important;
-  }
-}
-/* LEVEL UP - Compact Black & White Cards */
-@media(max-width:700px){
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
-  }
-  .product{
-    background:#111 !important;
-    border:1px solid #333 !important;
-    border-radius:16px !important;
-    box-shadow:none !important;
-    overflow:hidden !important;
-  }
-  .product img{
-    width:100% !important;
-    height:105px !important;
-    object-fit:cover !important;
-  }
-  .product-body{padding:8px !important}
-  .product h3{font-size:12px !important;line-height:1.4 !important}
-  .desc{font-size:10px !important;line-height:1.4 !important}
-  .category-tag{font-size:9px !important}
-  .price{font-size:13px !important;color:#fff !important}
-  .old-price{font-size:9px !important}
-  .discount-note{
-    font-size:8px !important;
-    padding:4px 6px !important;
-    border-radius:7px !important;
-  }
-  .discount-countdown{font-size:8px !important}
-  .buy{
-    min-height:32px !important;
-    padding:5px !important;
-    font-size:11px !important;
-    background:#222 !important;
-    color:#fff !important;
-    border:1px solid #555 !important;
-    box-shadow:none !important;
-  }
-}
-/* LEVEL UP - Green & White Theme */
-body{
-  background:
-    radial-gradient(ellipse at 50% 35%, #102719 0%, transparent 55%),
-    linear-gradient(180deg,#080d09 0%,#050705 100%) !important;
-  color:#fff !important;
-}
-
-header{
-  background:#080d09 !important;
-  border-bottom:1px solid #176b36 !important;
-}
-
-.section-head h2,
-.section-head h2 span{
-  color:#fff !important;
-}
-
-.section-head h2 span{
-  color:#39e875 !important;
-}
-/* LEVEL UP - Product Section Titles */
-
-.product-group-title{
-  grid-column:1 / -1 !important;
-  position:relative;
-  display:flex;
-  align-items:center;
-  direction:rtl;
-  width:100%;
-  min-height:76px;
-  margin:28px 0 16px;
-  padding:12px 12px 24px;
-  color:#fff;
-  background:transparent;
-  border:0;
-  font-size:21px;
-  font-weight:900;
-  text-align:right;
-  text-shadow:0 0 10px #39e87555;
-}
-
-.product-group-title::before{
-  content:"";
-  flex-shrink:0;
-  width:48px;
-  height:48px;
-  margin-left:14px;
-  border:2px solid #39e875;
-  border-radius:50%;
-  background:
-    linear-gradient(45deg,transparent 43%,#39e875 45% 53%,transparent 55%),
-    linear-gradient(-45deg,transparent 43%,#39e875 45% 53%,transparent 55%),
-    radial-gradient(circle,#102719,#050705);
-  box-shadow:0 0 12px #39e87599,inset 0 0 10px #39e87555;
-}
-
-.product-group-title::after{
-  content:"";
-  position:absolute;
-  bottom:5px;
-  left:0;
-  width:100%;
-  height:3px;
-  background:linear-gradient(90deg,transparent,#176b36 15%,#39e875 50%,#176b36 85%,transparent);
-  box-shadow:0 0 12px #39e875;
-}
-  
-  /* LEVEL UP Payment Methods */
-.payments-section{
- width:92%;max-width:1150px;margin:35px auto 28px;text-align:center;
-}
-.payments-title{color:#39e875;font-size:24px;margin:0 0 8px}
-.payments-subtitle{color:#bdbdbd;font-size:13px;margin:0 0 20px}
-.payments-grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-}
-  .payment-card{
-  min-height:110px;
-  padding:16px 12px;
-  border:1px solid #39e875;
-  border-radius:15px;
-  background:linear-gradient(145deg,#151515,#07150c);
-  box-shadow:0 0 12px #39e87525;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  transition:.3s ease;
-}
-.payment-card:hover{
-  border-color:#39ff72;
-  box-shadow:0 0 20px #39e87555;
-}
-.payment-card img{display:block;width:100%;max-width:125px;height:43px;object-fit:contain}
-.payment-card strong{color:#f4fff6;font-size:12px}
-@media(max-width:520px){
- .payments-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .payments-title{font-size:21px}
-}
-  /* LEVEL UP - Animated Offers */
-.animated-offer{
-  overflow:hidden;
-  white-space:nowrap;
-  background:linear-gradient(90deg,#071507,#123b20,#071507);
-  border:1px solid #39ef75;
-  border-radius:12px;
-  padding:13px 0;
-  margin:18px auto;
-  box-shadow:0 0 15px #39ef7540;
-}
-
-.animated-offer span{
-  display:inline-block;
-  padding-left:100%;
-  animation:offerMove 18s linear infinite;
-  color:#39ef75;
-  font-size:16px;
-  font-weight:900;
-}
-
-@keyframes offerMove{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(100%)}
-}
-  /* LEVEL UP TOP NAVIGATION */
-.top-header{
- position:sticky;
- top:0;
- z-index:9999;
- padding:10px 3%;
- background:#080b09;
- border-bottom:2px solid #39ff72;
- box-shadow:0 2px 15px #39ff7230;
-}
-.top-nav{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:18px;
- direction:ltr;
- max-width:1400px;
- margin:auto;
-}
-.top-nav .logo{
- white-space:nowrap;
- font-size:24px;
- font-weight:900;
- color:#fff;
-}
-.top-nav .logo span{color:#39ff72}
-.top-links{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:clamp(10px,2vw,28px);
- direction:rtl;
-}
-.top-links a{
- white-space:nowrap;
- font-size:14px;
- font-weight:bold;
- color:#eee;
- padding:10px 3px;
- transition:.2s;
-}
-.top-links a:hover,
-.top-links a.active{
- color:#39ff72;
- border-bottom:2px solid #39ff72;
-}
-.top-search,.top-menu{
- color:#fff;
- font-size:25px;
- white-space:nowrap;
-}
-@media(max-width:700px){
- .top-header{padding:9px 3%}
- .top-nav{gap:12px}
- .top-nav .logo{font-size:18px}
- .top-links{
-  flex:1;
-  justify-content:flex-start;
-  overflow-x:auto;
-  gap:16px;
-  scrollbar-width:none;
- }
- .top-links::-webkit-scrollbar{display:none}
- .top-links a{font-size:12px;padding:8px 0}
- .top-search,.top-menu{font-size:20px}
-}
-.cart-icon{
- position:relative;
- background:#101810;
- color:#39ff72;
- border:1px solid #39ff72;
- border-radius:50%;
- width:42px;
- height:42px;
- font-size:21px;
- cursor:pointer;
- box-shadow:0 0 12px #39ff7240;
- flex-shrink:0;
-}
-.cart-icon span{
- position:absolute;
- top:-7px;
- right:-7px;
- background:#39ff72;
- color:#071009;
- border-radius:50%;
- min-width:19px;
- height:19px;
- font-size:11px;
- font-weight:bold;
- display:grid;
- place-items:center;
-}
-  
-/* LEVEL UP - Shopping Cart Drawer */
-#cartOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.75);
-  z-index: 9998;
-  display: none;
-}
-
-#cartDrawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(300px, 78vw);
-  height: 100vh;
-  height: 100dvh;
-  background:
-  radial-gradient(ellipse at top right,rgba(57,255,114,.20),transparent 45%),
-  radial-gradient(ellipse at bottom left,rgba(20,120,55,.18),transparent 50%),
-  linear-gradient(145deg,#101b13,#080d09 55%,#050805);
-  color: #fff;
-  border-left: 2px solid #39ff72;
-  box-shadow: 0 0 15px #39ff7250, 0 0 35px #39ff7220;
-  z-index: 9999;
-  transform: translateX(110%);
-  transition: transform .3s ease;
-  overflow-y: auto;
-  padding: 13px;
-  box-sizing: border-box;
-}
-
-#cartDrawer .cart-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom:20px;
-padding:12px 0;
-border-bottom:1px solid #39ff7255;
-}
-
-#cartItems {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-#cartItems .cart-item{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px;
-  border:1px solid #287d42;
-  border-radius:13px;
-  background:linear-gradient(
-    145deg,
-    rgba(24,48,31,.9),
-    rgba(7,12,8,.98)
-  );
-  box-shadow:0 0 12px #39ff7225;
-}
-#cartItems img{
-  width:65px;
-  height:65px;
-  object-fit:cover;
-  border-radius:10px;
-  border:1px solid #39ff72;
-  box-shadow:0 0 10px #39ff7240;
-  flex-shrink:0;
-}
-#cartItems .cart-item-info strong {
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-#cartItems .cart-item-info p {
-  color: #39ff72;
-  font-size: 14px;
-  font-weight: bold;
-  margin: 7px 0;
-}
-  #cartItems button[data-cart-action] {
-  background: #101b13;
-  color: #39ff72;
-  border: 1px solid #39ff72;
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .25s;
-  box-shadow: 0 0 8px #39ff7230;
-}
-
-#cartItems button[data-cart-action]:active {
-  background: #39ff72;
-  color: #071009;
-}
-#cartDrawer .cart-footer {
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid #39ff72;
-}
-
-#cartDrawer .checkout-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #39ff72, #16c95a, #39ff72);
-  background-size: 200% 200%;
-  color: #061009;
-  border: 1px solid #39ff72;
-  border-radius: 12px;
-  padding: 15px;
-  font-size: 16px;
-  font-weight: 900;
-  margin-top: 15px;
-  cursor: pointer;
-  box-shadow: 0 0 12px #39ff7270, 0 0 25px #39ff7230;
-  transition: .3s ease;
-  animation: checkoutGlow 3s ease infinite;
-}
-
-@keyframes checkoutGlow {
-  0%, 100% {
-    box-shadow: 0 0 10px #39ff7250;
-  }
-  50% {
-    box-shadow: 0 0 22px #39ff72, 0 0 35px #39ff7250;
-  }
-}
-
-#cartDrawer .checkout-btn:active {
-  transform: scale(.97);
-}
- #cartDrawer .cart-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 12px;
-  margin-top: 12px;
-  background: linear-gradient(135deg, #102b1c, #071209);
-  border: 1px solid #39ff72;
-  border-radius: 12px;
-  box-shadow: 0 0 12px #39ff7230;
-}
-
-#cartDrawer .cart-total strong {
-  color: #39ff72;
-  font-size: 19px;
-  text-shadow: 0 0 8px #39ff7270;
-} 
-  /* LEVEL UP PREMIUM HOME DESIGN */
-
-.premium-home{
-  width:94%;
-  max-width:1150px;
-  margin:12px auto 18px;
-}
-
-.premium-discount{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  min-height:155px;
-  padding:18px;
-  border:1px solid #39ff72;
-  border-radius:20px;
-  background:
-    radial-gradient(ellipse at 15% 50%,#176b36,transparent 55%),
-    linear-gradient(125deg,#07150b,#102d19,#030704);
-  box-shadow:0 0 15px #39ff7240,inset 0 0 25px #39ff7215;
-  overflow:hidden;
-}
-
-.discount-art,.discount-gift{
-  font-size:65px;
-  filter:drop-shadow(0 0 12px #39ff72);
-}
-
-.discount-content{
-  flex:1;
-  text-align:center;
-}
-
-.discount-content h2{
-  color:#fff;
-  font-size:clamp(22px,4vw,38px);
-  margin:0 0 8px;
-  font-weight:900;
-}
-
-.discount-content p{
-  color:#ddd;
-  font-size:14px;
-  margin:0 0 13px;
-}
-
-.discount-action{
-  display:inline-block;
-  padding:11px 20px;
-  border-radius:30px;
-  background:linear-gradient(120deg,#b5ff00,#39ff72);
-  color:#071009;
-  font-weight:900;
-  box-shadow:0 0 15px #39ff7270;
-}
-
-.premium-services{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:13px;
-}
-
-.service-box{
-  min-height:115px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  padding:12px;
-  border-radius:17px;
-}
-
-.service-box h3{
-  color:#fff;
-  font-size:20px;
-  margin:0 0 7px;
-}
-
-.service-box p{
-  color:#ddd;
-  font-size:12px;
-  margin:0;
-}
-
-.service-icon{
-  font-size:48px;
-}
-
-.service-gold{
-  background:linear-gradient(135deg,#29200b,#080808,#44300d);
-  border:2px solid #e9bd52;
-  box-shadow:0 0 12px #e9bd5260;
-}
-
-.service-green{
-  background:linear-gradient(135deg,#063817,#061008,#0c4921);
-  border:2px solid #39ff72;
-  box-shadow:0 0 14px #39ff7260;
-}
-
-@media(max-width:520px){
-  .premium-home{margin:10px auto 14px}
-  .premium-discount{
-    min-height:125px;
-    padding:10px 7px;
-    gap:5px;
-    border-radius:14px;
-  }
-  .discount-art{font-size:38px}
-  .discount-gift{font-size:34px}
-  .discount-content h2{font-size:21px}
-  .discount-content p{font-size:10px}
-  .discount-action{font-size:11px;padding:9px 12px}
-  .premium-services{gap:9px;margin-top:10px}
-  .service-box{
-    min-height:100px;
-    padding:8px 5px;
-    gap:5px;
-  }
-  .service-box h3{font-size:14px}
-  .service-box p{font-size:10px}
-  .service-icon{font-size:35px}
-}
-  
-/* LEVEL UP - PREMIUM XBOX NEON PRODUCTS */
-
-#products {
-  position: relative !important;
-  overflow: hidden !important;
-  padding: 28px 18px 35px !important;
-  border-radius: 24px !important;
-  
-background:
-  linear-gradient(90deg, rgba(2,8,5,.30), rgba(2,8,5,.72)),
-  linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.48)),
-  url("https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/file_00000000e104821183c9a5658a8d9b24.png")
-  center center / cover no-repeat !important;
-  
-  border: 1px solid #176b36;
-  box-shadow: 0 0 25px #00ff5520;
-}
-
-#products .section-head h2 {
-  color: #fff !important;
-  font-size: clamp(24px, 4vw, 38px) !important;
-  font-weight: 900 !important;
-}
-
-#products .section-head h2 span {
-  color: #39e875 !important;
-}
-
-#products .toolbar {
-  display: grid !important;
-  grid-template-columns: 1.2fr 1.2fr .9fr !important;
-  gap: 12px !important;
-}
-
-#products .search,
-#products .filter {
-  color: white !important;
-  background: #07150d !important;
-  border: 2px solid #31d968 !important;
-  border-radius: 17px !important;
-  box-shadow: 0 0 12px #39e87525 !important;
-  outline: none !important;
-}
-
-#products .search {
-  height: 65px !important;
-  font-size: 18px !important;
-}
-
-#products .filter {
-  height: 58px !important;
-  min-width: 0 !important;
-  font-size: 15px !important;
-}
-
-#products .search:focus,
-#products .filter:focus {
-  border-color: #65ff91 !important;
-  box-shadow: 0 0 18px #39e87570 !important;
-}
-
-@media(max-width:600px) {
-  #products {
-    padding: 20px 12px 25px !important;
-  }
-
-  #products .toolbar {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 9px !important;
-  }
-
-  #products #currency {
-    grid-column: 1 / -1;
-  }
-
-  #products .search {
-    height: 52px !important;
-    font-size: 15px !important;
-  }
-
-  #products .filter {
-    height: 48px !important;
-    font-size: 13px !important;
-  }
-}
-
-/* LEVEL UP - CliQ Payment Window */
-.cliq-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:rgba(0,0,0,.88);
-  align-items:center;
-  justify-content:center;
-  padding:14px;
-  overflow-y:auto;
-}
-.cliq-modal{
-  width:100%;
-  max-width:480px;
-  max-height:94vh;
-  overflow-y:auto;
-  position:relative;
-  background:linear-gradient(145deg,#101b13,#050806);
-  border:2px solid #39ff72;
-  border-radius:24px;
-  padding:22px 17px;
-  color:#fff;
-  text-align:center;
-  box-shadow:0 0 25px #39ff7260;
-}
-.cliq-modal h2{
-  color:#39ff72;
-  font-size:27px;
-  margin:10px 0;
-}
-.cliq-bank{
-  border:1px solid #39ff72;
-  border-radius:14px;
-  padding:15px 8px;
-  margin:18px 0;
-  font-size:20px;
-  font-weight:bold;
-}
-.cliq-amount{
-  color:#f0cf55;
-  font-size:34px;
-  font-weight:900;
-  margin:15px 0;
-}
-.cliq-id{
-  background:#07110a;
-  border:1px dashed #39ff72;
-  border-radius:12px;
-  padding:15px;
-  color:#39ff72;
-  font-size:25px;
-  font-weight:900;
-  margin:12px 0;
-  direction:ltr;
-}
-.cliq-modal button{
-  width:100%;
-  border:0;
-  border-radius:12px;
-  padding:14px;
-  margin-top:10px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.cliq-copy{
-  background:#39ff72;
-  color:#061008;
-}
-.cliq-send{
-  background:linear-gradient(120deg,#087b32,#25d95d);
-  color:white;
-}
-.cliq-close{
-  background:#292929;
-  color:white;
-}
-.cliq-note{
-  color:#bbb;
-  font-size:12px;
-  line-height:1.8;
-  margin-top:15px;
-}
-  
-
-/* LEVEL UP — Premium product cards and clear discount badges */
-#productGrid .product,
-.products .product{
-  position:relative!important;
-  min-width:0!important;
-  overflow:hidden!important;
-  display:flex!important;
-  flex-direction:column!important;
-  height:100%!important;
-  border:1px solid rgba(57,255,114,.38)!important;
-  border-radius:15px!important;
-  background:linear-gradient(155deg,#151c17 0%,#0b100d 62%,#080a09 100%)!important;
-  box-shadow:0 7px 20px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.035)!important;
-  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
-}
-#productGrid .product:hover,.products .product:hover{
-  border-color:#39ff72!important;
-  box-shadow:0 0 0 1px rgba(57,255,114,.13),0 10px 25px rgba(0,0,0,.42)!important;
-  transform:translateY(-2px)!important;
-}
-#productGrid .product-media,.products .product-media{
-  position:relative!important;
-  width:100%!important;
-  aspect-ratio:16/9!important;
-  height:auto!important;
-  overflow:hidden!important;
-  flex:0 0 auto!important;
-  background:linear-gradient(135deg,#101b13,#050806)!important;
-  border-bottom:1px solid rgba(57,255,114,.35)!important;
-}
-#productGrid .product-media img,.products .product-media img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-height:none!important;
-  aspect-ratio:auto!important;
-  object-fit:cover!important;
-  padding:0!important;
-  margin:0!important;
-  border:0!important;
-  border-radius:0!important;
-}
-#productGrid .discount-percent-badge,.products .discount-percent-badge{
-  position:absolute!important;
-  top:10px!important;
-  right:10px!important;
-  z-index:4!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:2px!important;
-  min-width:53px!important;
-  padding:6px 8px!important;
-  border:1px solid #ffe2a0!important;
-  border-radius:9px 9px 9px 3px!important;
-  background:linear-gradient(145deg,#ffe39a 0%,#d6a63f 48%,#9a6819 100%)!important;
-  color:#171006!important;
-  line-height:1!important;
-  box-shadow:0 4px 13px rgba(0,0,0,.4),0 0 12px rgba(217,182,109,.22)!important;
-  text-shadow:none!important;
-}
-#productGrid .discount-percent-badge span,.products .discount-percent-badge span{
-  font-size:9px!important;
-  font-weight:900!important;
-}
-#productGrid .discount-percent-badge strong,.products .discount-percent-badge strong{
-  font-size:17px!important;
-  font-weight:900!important;
-  letter-spacing:-.5px!important;
-}
-#productGrid .product-body,.products .product-body{
-  display:flex!important;
-  flex:1 1 auto!important;
-  flex-direction:column!important;
-  min-width:0!important;
-  gap:6px!important;
-  padding:11px!important;
-}
-#productGrid .product h3,.products .product h3{
-  margin:0!important;
-  color:#fff!important;
-  font-size:14px!important;
-  font-weight:800!important;
-  line-height:1.45!important;
-  min-height:2.8em!important;
-  overflow-wrap:anywhere!important;
-}
-#productGrid .product .desc,.products .product .desc{
-  color:#aeb8b0!important;
-  font-size:11px!important;
-  line-height:1.5!important;
-  min-height:0!important;
-}
-#productGrid .product .category-tag,.products .product .category-tag{
-  align-self:flex-start!important;
-  width:auto!important;
-  max-width:100%!important;
-  margin:2px 0!important;
-  padding:4px 9px!important;
-  border:1px solid rgba(57,255,114,.3)!important;
-  border-radius:20px!important;
-  background:rgba(57,255,114,.07)!important;
-  color:#c8f5d3!important;
-  font-size:10px!important;
-}
-#productGrid .product .price-row,.products .product .price-row{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:baseline!important;
-  gap:7px!important;
-  margin:5px 0 2px!important;
-}
-#productGrid .product .price,.products .product .price{
-  color:#8cffaa!important;
-  font-size:18px!important;
-  font-weight:900!important;
-  text-shadow:0 0 10px rgba(57,255,114,.17)!important;
-}
-#productGrid .product .old-price,.products .product .old-price{
-  color:#89918b!important;
-  font-size:11px!important;
-  text-decoration:line-through!important;
-}
-#productGrid .product .discount-note,.products .product .discount-note{
-  position:static!important;
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:6px!important;
-  width:100%!important;
-  max-width:100%!important;
-  margin:2px 0 4px!important;
-  padding:7px 9px!important;
-  border:1px solid rgba(57,255,114,.27)!important;
-  border-radius:8px!important;
-  background:rgba(57,255,114,.065)!important;
-  color:#d4ded7!important;
-  font-size:10px!important;
-  line-height:1.3!important;
-  text-align:right!important;
-  box-shadow:none!important;
-}
-#productGrid .product .discount-countdown,.products .product .discount-countdown{
-  color:#79ff9b!important;
-  font-size:10px!important;
-  font-weight:900!important;
-  white-space:nowrap!important;
-  font-variant-numeric:tabular-nums!important;
-}
-#productGrid .product .buy,.products .product .buy{
-  width:100%!important;
-  min-height:39px!important;
-  margin-top:auto!important;
-  padding:9px 7px!important;
-  border:1px solid #7cff9b!important;
-  border-radius:9px!important;
-  background:linear-gradient(135deg,#b8ff72 0%,#39e875 58%,#18b85a 100%)!important;
-  color:#061009!important;
-  font-size:12px!important;
-  font-weight:900!important;
-  box-shadow:0 4px 12px rgba(57,255,114,.15)!important;
-}
-#productGrid .product .buy:hover,.products .product .buy:hover{
-  background:linear-gradient(135deg,#d1ff9c,#55f58a)!important;
-  box-shadow:0 0 15px rgba(57,255,114,.28)!important;
-}
-@media(max-width:700px){
-  #productGrid,.products{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    align-items:stretch!important;
-    gap:10px!important;
-  }
-  #productGrid .product,.products .product{border-radius:13px!important}
-  #productGrid .product-media,.products .product-media{aspect-ratio:16/9!important}
-  #productGrid .product-body,.products .product-body{padding:8px!important;gap:5px!important}
-  #productGrid .product h3,.products .product h3{font-size:12px!important;min-height:2.8em!important}
-  #productGrid .product .desc,.products .product .desc{font-size:10px!important}
-  #productGrid .product .price,.products .product .price{font-size:15px!important}
-  #productGrid .discount-percent-badge,.products .discount-percent-badge{top:7px!important;right:7px!important;min-width:46px!important;padding:5px 6px!important}
-  #productGrid .discount-percent-badge strong,.products .discount-percent-badge strong{font-size:15px!important}
-  #productGrid .discount-note,.products .discount-note{font-size:9px!important;padding:6px 7px!important}
-  #productGrid .discount-countdown,.products .discount-countdown{font-size:9px!important}
-  #productGrid .product .buy,.products .product .buy{min-height:36px!important;font-size:11px!important;padding:7px 4px!important}
-}
-@media(max-width:360px){
-  #productGrid,.products{gap:7px!important}
-  #productGrid .product-body,.products .product-body{padding:7px!important}
-  #productGrid .product .price,.products .product .price{font-size:13px!important}
-}
-
-
-/* LEVEL UP premium polish — red discount, compact timer and refined cart */
-#productGrid .discount-percent-badge,.products .discount-percent-badge{
-  min-width:58px!important;
-  padding:7px 9px!important;
-  gap:4px!important;
-  border:1px solid #ff9b9b!important;
-  border-radius:11px 11px 11px 4px!important;
-  background:linear-gradient(145deg,#ff7777 0%,#e32636 42%,#8f0718 100%)!important;
-  color:#fff!important;
-  box-shadow:0 5px 16px rgba(0,0,0,.42),0 0 13px rgba(255,38,58,.3),inset 0 1px 0 rgba(255,255,255,.28)!important;
-  transform:rotate(-3deg)!important;
-}
-#productGrid .discount-percent-badge span,.products .discount-percent-badge span{
-  font-size:10px!important;font-weight:800!important;letter-spacing:.1px!important;
-}
-#productGrid .discount-percent-badge strong,.products .discount-percent-badge strong{
-  direction:ltr!important;unicode-bidi:isolate!important;display:block!important;
-  font-size:18px!important;font-weight:950!important;letter-spacing:-.6px!important;
-}
-#productGrid .product .discount-note,.products .product .discount-note{
-  width:max-content!important;max-width:100%!important;align-self:flex-start!important;
-  display:inline-flex!important;flex-direction:row!important;align-items:center!important;
-  justify-content:flex-start!important;gap:7px!important;
-  margin:1px 0 3px!important;padding:5px 8px!important;
-  border:1px solid rgba(105,255,151,.24)!important;border-radius:999px!important;
-  background:linear-gradient(90deg,rgba(35,85,53,.34),rgba(9,24,15,.72))!important;
-  color:#b9c9bd!important;font-size:9px!important;line-height:1.15!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
-}
-#productGrid .product .discount-label,.products .product .discount-label{
-  display:inline-flex!important;align-items:center!important;gap:4px!important;
-  white-space:nowrap!important;font-size:9px!important;font-weight:700!important;color:#c5d2c9!important;
-}
-#productGrid .product .discount-label:before,.products .product .discount-label:before{
-  content:"◷";font-size:12px!important;line-height:1!important;color:#68f58f!important;
-}
-#productGrid .product .discount-countdown,.products .product .discount-countdown{
-  direction:ltr!important;unicode-bidi:isolate!important;display:inline-block!important;
-  color:#82ffa4!important;font-size:9px!important;font-weight:900!important;
-  letter-spacing:.15px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
-}
-#productGrid .product .buy,.products .product .buy{
-  width:auto!important;min-width:0!important;min-height:32px!important;
-  align-self:flex-start!important;display:inline-flex!important;align-items:center!important;
-  justify-content:center!important;gap:7px!important;
-  margin-top:2px!important;padding:7px 12px!important;
-  border:1px solid rgba(157,255,178,.72)!important;border-radius:9px!important;
-  background:linear-gradient(135deg,#a8f66c 0%,#39d976 58%,#159b4d 100%)!important;
-  color:#07130a!important;font-size:11px!important;font-weight:900!important;
-  line-height:1!important;box-shadow:0 3px 10px rgba(43,220,105,.16),inset 0 1px 0 rgba(255,255,255,.35)!important;
-}
-#productGrid .product .buy-icon,.products .product .buy-icon{
-  display:block!important;width:14px!important;height:14px!important;flex:0 0 14px!important;
-  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-#productGrid .product .buy:hover,.products .product .buy:hover{
-  filter:brightness(1.06)!important;transform:translateY(-1px)!important;
-}
-@media(max-width:700px){
-  #productGrid .discount-percent-badge,.products .discount-percent-badge{min-width:48px!important;padding:5px 7px!important;border-radius:9px 9px 9px 3px!important}
-  #productGrid .discount-percent-badge span,.products .discount-percent-badge span{font-size:9px!important}
-  #productGrid .discount-percent-badge strong,.products .discount-percent-badge strong{font-size:15px!important}
-  #productGrid .product .discount-note,.products .product .discount-note{gap:5px!important;padding:4px 7px!important;font-size:8px!important}
-  #productGrid .product .discount-label,.products .product .discount-label{font-size:8px!important}
-  #productGrid .product .discount-label:before,.products .product .discount-label:before{font-size:11px!important}
-  #productGrid .product .discount-countdown,.products .product .discount-countdown{font-size:8px!important}
-  #productGrid .product .buy,.products .product .buy{min-height:29px!important;padding:6px 9px!important;gap:5px!important;font-size:10px!important}
-  #productGrid .product .buy-icon,.products .product .buy-icon{width:12px!important;height:12px!important;flex-basis:12px!important}
-}
-
-
-/* LEVEL UP - refined compact product controls */
-#products .catalog-heading{
-  position:relative;
-  margin:0 0 18px;
-  text-align:right;
-}
-#products .catalog-heading h2{
-  margin:0;
-  color:#fff;
-  font-size:clamp(22px,4vw,34px);
-  font-weight:900;
-}
-#products .catalog-heading h2 span{color:#39e875}
-#products .catalog-heading-line{
-  width:112px;
-  height:3px;
-  margin:10px 0 0 auto;
-  border-radius:8px;
-  background:#39e875;
-  box-shadow:0 0 12px #39e87580;
-}
-#products .catalog-controls{
-  display:grid;
-  grid-template-columns:minmax(190px,.8fr) minmax(220px,1.2fr) minmax(280px,1.2fr);
-  align-items:center;
-  gap:10px;
-  margin:0 0 20px;
-}
-#products .catalog-currency-row{
-  min-width:0;
-  min-height:48px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:6px 10px;
-  border:1px solid #246b40;
-  border-radius:12px;
-  background:linear-gradient(110deg,#07130c,#0c1c12);
-  color:#dcebe0;
-  font-size:12px;
-  font-weight:700;
-}
-#products .catalog-currency{
-  min-width:86px;
-  height:34px;
-  padding:4px 7px;
-  border:1px solid #39e875;
-  border-radius:8px;
-  background:#07150d;
-  color:#fff;
-  font-size:12px;
-  font-weight:800;
-}
-#products .catalog-search{
-  width:100%;
-  min-width:0;
-  height:48px;
-  padding:0 14px;
-  border:1px solid #287c48;
-  border-radius:12px;
-  background:#07150d;
-  color:#fff;
-  font-size:14px;
-  box-shadow:none;
-}
-#products .catalog-filters{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  min-width:0;
-}
-#products .catalog-filters .filter{
-  width:100%;
-  min-width:0;
-  height:48px;
-  padding:0 9px;
-  border:1px solid #287c48;
-  border-radius:12px;
-  background:#07150d;
-  color:#fff;
-  font-size:12px;
-  box-shadow:none;
-}
-#products .catalog-search:focus,
-#products .catalog-currency:focus,
-#products .catalog-filters .filter:focus{
-  border-color:#65ff91;
-  outline:none;
-  box-shadow:0 0 12px #39e87535;
-}
-@media(max-width:800px){
-  #products .catalog-controls{
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-  #products .catalog-currency-row{
-    grid-column:1/-1;
-    min-height:42px;
-  }
-  #products .catalog-search{
-    grid-column:1/-1;
-    height:44px;
-  }
-  #products .catalog-filters{
-    grid-column:1/-1;
-  }
-  #products .catalog-filters .filter{height:42px}
-}
-@media(max-width:380px){
-  #products .catalog-currency-row{font-size:11px}
-  #products .catalog-filters{gap:6px}
-  #products .catalog-filters .filter{font-size:11px;padding:0 5px}
-}
-
-
-/* Remove the old oversized product-panel background while keeping the controls */
-#products{
-  background:none !important;
-  border:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  overflow:visible !important;
-  padding:22px 0 35px !important;
-}
-@media(max-width:600px){
-  #products{padding:16px 0 28px !important;}
-}
-
-
-
-/* LEVEL UP — Product gallery refinement (products only) */
-#productGrid.products,
-.products#productGrid{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:16px!important;
-  align-items:stretch!important;
-}
-#productGrid .product{
-  min-width:0!important;
-  height:100%!important;
-  display:flex!important;
-  flex-direction:column!important;
-  overflow:hidden!important;
-  border:1px solid rgba(57,255,114,.48)!important;
-  border-radius:16px!important;
-  background:linear-gradient(155deg,#111a14 0%,#090d0a 100%)!important;
-  box-shadow:0 5px 18px rgba(0,0,0,.28)!important;
-  transform:none!important;
-}
-#productGrid .product-media{
-  width:100%!important;
-  height:auto!important;
-  aspect-ratio:16/9!important;
-  flex:0 0 auto!important;
-  overflow:hidden!important;
-  background:#080d09!important;
-  border:0!important;
-  border-bottom:1px solid rgba(57,255,114,.4)!important;
-}
-#productGrid .product-media img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center!important;
-  padding:0!important;
-  margin:0!important;
-  border:0!important;
-  border-radius:0!important;
-}
-#productGrid .product-body{
-  min-width:0!important;
-  flex:1 1 auto!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:8px!important;
-  padding:13px!important;
-}
-#productGrid .product h3{
-  min-height:2.8em!important;
-  margin:0!important;
-  color:#f6fff8!important;
-  font-size:16px!important;
-  line-height:1.4!important;
-  font-weight:800!important;
-  text-align:center!important;
-  overflow-wrap:anywhere!important;
-}
-#productGrid .product .desc{
-  min-height:3em!important;
-  margin:0!important;
-  color:#aebbb1!important;
-  font-size:12px!important;
-  line-height:1.55!important;
-  text-align:center!important;
-  display:-webkit-box!important;
-  -webkit-box-orient:vertical!important;
-  -webkit-line-clamp:2!important;
-  overflow:hidden!important;
-}
-#productGrid .product .category-tag{
-  align-self:center!important;
-  margin:0!important;
-  padding:4px 9px!important;
-  border:1px solid #246b3b!important;
-  border-radius:999px!important;
-  background:#0d1c12!important;
-  color:#9bffb6!important;
-  font-size:10px!important;
-}
-#productGrid .product .price-row{
-  min-height:32px!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex-wrap:wrap!important;
-  gap:8px!important;
-  margin:2px 0!important;
-}
-#productGrid .product .price{
-  color:#8dffad!important;
-  font-size:21px!important;
-  font-weight:900!important;
-  text-shadow:0 0 10px rgba(57,255,114,.18)!important;
-}
-#productGrid .product .old-price{font-size:12px!important}
-#productGrid .product .discount-note{
-  align-self:center!important;
-  max-width:100%!important;
-  margin:0!important;
-  background:#c91828!important;
-  border:1px solid #ff5967!important;
-  color:#fff!important;
-}
-#productGrid .product .buy{
-  width:100%!important;
-  min-height:42px!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
-  margin-top:auto!important;
-  padding:10px 12px!important;
-  border:1px solid #9cffb3!important;
-  border-radius:11px!important;
-  background:linear-gradient(110deg,#a6ff75 0%,#28d76b 58%,#0ba94c 100%)!important;
-  color:#061109!important;
-  font-size:14px!important;
-  font-weight:900!important;
-  box-shadow:0 3px 12px rgba(57,255,114,.18)!important;
-}
-#productGrid .product .buy-icon{
-  width:17px!important;
-  height:17px!important;
-  flex:0 0 17px!important;
-  fill:none!important;
-  stroke:currentColor!important;
-  stroke-width:1.8!important;
-}
-#productGrid .product:hover{
-  border-color:#39ff72!important;
-  box-shadow:0 7px 22px rgba(57,255,114,.12)!important;
-  transform:translateY(-2px)!important;
-}
-@media(max-width:800px){
-  #productGrid.products,.products#productGrid{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:12px!important;
-  }
-  #productGrid .product{border-radius:14px!important}
-  #productGrid .product-body{padding:10px!important;gap:7px!important}
-  #productGrid .product h3{font-size:14px!important;min-height:2.8em!important}
-  #productGrid .product .desc{font-size:11px!important;min-height:3em!important}
-  #productGrid .product .price{font-size:18px!important}
-  #productGrid .product .buy{min-height:40px!important;font-size:13px!important}
-}
-@media(max-width:380px){
-  #productGrid.products,.products#productGrid{gap:8px!important}
-  #productGrid .product-body{padding:8px!important;gap:6px!important}
-  #productGrid .product h3{font-size:12px!important}
-  #productGrid .product .desc{font-size:10px!important}
-  #productGrid .product .price{font-size:16px!important}
-  #productGrid .product .buy{min-height:36px!important;font-size:11px!important;padding:7px 5px!important}
-}
-
-/* LEVEL UP MOBILE APP DESIGN */
-.mobile-bottom-nav {
-  display: none;
-}
-
-@media(max-width:700px) {
-  body {
-    background:#030504 !important;
-    padding-bottom:85px !important;
-  }
-
-  .top-header {
-    position:sticky !important;
-    top:0;
-    z-index:900;
-    background:#030504 !important;
-    border-bottom:1px solid #18301f;
-  }
-
-/* LEVEL UP - MIDNIGHT PURPLE MOBILE DESIGN */
-
-.mobile-bottom-nav { display:none; }
-
-@media(max-width:700px) {
-  :root {
-    --bg:#09080f;
-    --card:#15121f;
-    --purple:#a855f7;
-    --purple2:#7c3aed;
-    --silver:#e6e2ee;
-  }
-
-  body {
-    background:var(--bg) !important;
-    color:#fff !important;
-    padding-bottom:88px !important;
-  }
-
-  .top-header {
-    position:sticky !important;
-    top:0;
-    z-index:900;
-    background:rgba(9,8,15,.97) !important;
-    border-bottom:1px solid #30213f !important;
-    backdrop-filter:blur(12px);
-  }
-
-  .top-links,.top-menu { display:none !important; }
-
-  .logo {
-    color:#fff !important;
-    font-size:25px !important;
-    text-shadow:0 0 15px #a855f755 !important;
-  }
-
-  .logo span {
-    color:#c084fc !important;
-    text-shadow:0 0 12px #a855f7 !important;
-  }
-
-  .cart-icon {
-    background:#21162e !important;
-    border:1px solid #7542a0 !important;
-    border-radius:13px !important;
-    color:#fff !important;
-  }
-
-  .hero { display:none !important; }
-
-  .premium-home {
-    width:94% !important;
-    margin:13px auto 18px !important;
-  }
-
-  .premium-discount img {
-    border:1px solid #7041a0 !important;
-    border-radius:17px !important;
-    box-shadow:0 8px 28px #7c3aed25 !important;
-  }
-
-  .premium-services {
-    display:none !important;
-  }
-
-  #mobile-category-section {
-    width:94%;
-    margin:20px auto 24px;
-  }
-
-  #mobile-category-section h2 {
-    display:block !important;
-    color:#fff;
-    font-size:17px;
-    margin:0 0 13px;
-  }
-
-  .mobile-category-grid {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .mobile-category-grid button {
-    min-width:0;
-    min-height:94px;
-    background:linear-gradient(145deg,#21172e,#100d18) !important;
-    border:1px solid #49305f !important;
-    border-radius:16px !important;
-    padding:12px 3px !important;
-    color:#fff !important;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    box-shadow:0 5px 16px #0005;
-  }
-
-  .mobile-category-grid button:active {
-    transform:scale(.96);
-    border-color:#c084fc !important;
-  }
-
-  .mobile-category-grid img {
-    width:38px;
-    height:38px;
-    object-fit:contain;
-  }
-
-  .mobile-category-grid span {
-    font-size:10px;
-    font-weight:800;
-    color:#eee7f7;
-  }
-
-  #products {
-    width:94% !important;
-    margin:22px auto !important;
-  }
-
-  .catalog-heading h2 {
-    color:#fff !important;
-    font-size:19px !important;
-  }
-
-  .catalog-heading h2 span {
-    color:#c084fc !important;
-  }
-
-  .catalog-heading-line {
-    background:linear-gradient(90deg,#a855f7,transparent) !important;
-    height:2px !important;
-  }
-
-  .catalog-controls {
-    gap:9px !important;
-  }
-
-  .catalog-controls input,
-  .catalog-controls select,
-  .catalog-currency {
-    background:#17121f !important;
-    color:#fff !important;
-    border:1px solid #49305f !important;
-    border-radius:11px !important;
-  }
-
-  #productGrid.products {
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:11px !important;
-  }
-
-  #productGrid .product {
-    background:linear-gradient(160deg,#1a1523,#100d17) !important;
-    border:1px solid #39264c !important;
-    border-radius:16px !important;
-    overflow:hidden;
-    box-shadow:0 6px 18px #0005 !important;
-  }
-
-  #productGrid .product img {
-    object-fit:contain;
-  }
-
-  #productGrid .product-body {
-    padding:10px !important;
-  }
-
-  #productGrid .product h3 {
-    color:#fff !important;
-    font-size:13px !important;
-  }
-
-  #productGrid .product .desc {
-    color:#aaa2b6 !important;
-  }
-
-  #productGrid .product .price {
-    color:#d8b4fe !important;
-    font-size:18px !important;
-    font-weight:900 !important;
-  }
-
-  #productGrid .product .buy {
-    background:linear-gradient(110deg,#c084fc,#9333ea) !important;
-    color:#160b20 !important;
-    border:0 !important;
-    border-radius:10px !important;
-    font-weight:900 !important;
-    box-shadow:0 4px 14px #9333ea35 !important;
-  }
-
-  #productGrid .product:hover {
-    border-color:#a855f7 !important;
-  }
-
-  .trust-strip {
-    background:#15111d !important;
-    border:1px solid #39264c !important;
-    border-radius:14px !important;
-  }
-
-  .mobile-bottom-nav {
-    position:fixed;
-    z-index:1200;
-    bottom:0;
-    left:0;
-    right:0;
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(13,10,19,.97);
-    border-top:1px solid #49305f;
-    box-shadow:0 -8px 25px #0009;
-    backdrop-filter:blur(15px);
-  }
-
-  .mobile-bottom-nav a {
-    color:#aaa0b8;
-    text-decoration:none;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-  }
-
-  .mobile-bottom-nav a span { font-size:22px; }
-
-  .mobile-bottom-nav small {
-    font-size:10px;
-    font-weight:700;
-  }
-
-  .mobile-bottom-nav a.active {
-    color:#c084fc;
-  }
-}
-
-@media(min-width:701px) {
-  #mobile-category-section,
-  .mobile-bottom-nav {
-    display:none !important;
-  }
-}
-
 </style>
 </head>
 <body>
-  
-<header id="top" class="top-header">
- <div class="top-nav">
-  <a class="logo" href="#top">LEVEL <span>UP</span></a>
-
-  <nav class="top-links">
-   <a class="active" href="#top">⌂ الرئيسية</a>
-   <a href="#products" onclick="document.getElementById('category').value='games';document.getElementById('category').dispatchEvent(new Event('change'))">🎮 الألعاب</a>
-   <a href="#products" onclick="document.getElementById('category').value='pass';document.getElementById('category').dispatchEvent(new Event('change'))">Xbox Game Pass</a>
-   <a href="#products" onclick="document.getElementById('category').value='shared';document.getElementById('category').dispatchEvent(new Event('change'))">👥 الحسابات</a>
-   <a href="#products" onclick="document.getElementById('category').value='cards';document.getElementById('category').dispatchEvent(new Event('change'))">💳 البطاقات</a>
-   <a href="#products" onclick="showDiscounts();return false">％ العروض</a>
+<header class="site-header" id="home">
+ <div class="container header-inner">
+  <a class="brand" href="#home">LEVEL <span>UP</span><small>GAMING STORE</small></a>
+  <nav class="desktop-nav">
+   <a class="active" href="#home">الرئيسية</a>
+   <a href="#categories">الأقسام</a>
+   <a href="#catalog" onclick="chooseCategory('games')">ألعاب Xbox</a>
+   <a href="#catalog" onclick="chooseCategory('pass')">Game Pass</a>
+   <a href="#catalog" onclick="showDiscounts()">العروض</a>
   </nav>
-
-  <a class="top-search" href="#products" onclick="setTimeout(()=>document.getElementById('search').focus(),300)">⌕</a>
-   <button class="cart-icon" onclick="toggleCart()" aria-label="سلة التسوق">
- 🛒
- <span id="cartCount">0</span>
-</button>
-  <a class="top-menu" href="#products">☰</a>
+  <div class="header-actions">
+   <button class="icon-btn" aria-label="بحث" onclick="document.getElementById('search').focus();document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">⌕</button>
+   <button class="icon-btn" aria-label="المفضلة" onclick="showFavorites()">♡</button>
+   <button class="icon-btn" aria-label="السلة" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+  </div>
  </div>
 </header>
 
-<section class="hero">
- <div class="wrap">
-  <h1>LEVEL <span>UP</span></h1>
-  <p>متجرك للألعاب والاشتراكات الرقمية بالأردن. ألعاب Xbox واشتراكات Game Pass وبطاقات رقمية، بأسعار منافسة وخدمة موثوقة.</p>
-  <a class="hero-btn" href="#products">تسوق الآن</a>
+<main>
+<section class="hero container">
+ <div class="hero-card">
+  <img src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/a_cinematic_futuristic_high_end_3d_gaming_banner.png" alt="LEVEL UP Gaming Store">
+  <div class="hero-overlay">
+   <h1>ارتقِ بتجربتك مع <span>LEVEL UP</span></h1>
+   <p>ألعاب Xbox واشتراكات Game Pass وبطاقات رقمية — كل اللي بتحبه بمكان واحد.</p>
+   <a class="primary-btn" href="#catalog">تسوق الآن</a>
+  </div>
+  <div class="slider-dots"><i></i><i></i><i></i></div>
  </div>
 </section>
-  <!-- LEVEL UP PREMIUM HOME -->
-<section class="premium-home">
 
-<a href="#products" class="premium-discount"
-   onclick="showDiscounts();return false;">
-  <img
-    src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/file_00000000903082128b57f2d59b8d4614.png"
-    alt="أحدث الخصومات - LEVEL UP"
-    style="width:100%;display:block;border-radius:16px;"
-  >
-</a>
-
-
-<div class="premium-services">
-
-  <img
-    src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/level-up-guarantee-service-neon.png"
-    alt="ضمان وخدمة LEVEL UP"
-    style="width:100%;display:block;border-radius:18px;"
-  >
-
-  <img
-    src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/level-up-fast-activation-neon.png"
-    alt="تفعيل سريع LEVEL UP"
-    style="width:100%;display:block;border-radius:18px;"
-  >
-
-</div>
-  
-</section>
-  
-</button>
-
-</div>
-</section>
- <section id="mobile-category-section">
-  <h2>🎮 اختر القسم</h2>
-
-  <div class="mobile-category-grid">
-
-    <button onclick="filterMobile('cards')">
-      <img src="01-digital-cards.jpg" alt="بطاقات رقمية">
-      <span>بطاقات رقمية</span>
-    </button>
-
-    <button onclick="filterMobile('games')">
-      <img src="03-xbox-games.jpg" alt="ألعاب Xbox">
-      <span>ألعاب Xbox</span>
-    </button>
-
-    <button onclick="filterMobile('pass')">
-      <img src="02-game-pass.jpg" alt="Game Pass">
-      <span>Game Pass</span>
-    </button>
-
-    <button onclick="filterMobile('shared')">
-      <img src="04-shared-accounts.jpg" alt="حسابات مشتركة">
-      <span>حسابات مشتركة</span>
-    </button>
-
-  </div>
- </section> 
-<section class="wrap section" id="products">
-
-  <div class="catalog-heading">
-    <h2>منتجات <span>LEVEL UP</span> 🎮</h2>
-    <div class="catalog-heading-line"></div>
-  </div>
-
-  <div class="catalog-controls">
-    <div class="catalog-currency-row">
-      <span>عرض الأسعار حسب العملة</span>
-      <select id="currency" class="catalog-currency" onchange="changeCurrency()" aria-label="اختيار العملة">
-        <option value="JOD">🇯🇴 JOD</option>
-        <option value="OMR">🇴🇲 OMR</option>
-      </select>
-    </div>
-
-    <input id="search" class="search catalog-search" type="search"
-      placeholder="ابحث عن لعبة أو اشتراك..." aria-label="البحث عن منتج">
-
-    <div class="catalog-filters">
-      <select id="category" class="filter" aria-label="تصفية حسب القسم">
-        <option value="all">كل الأقسام</option>
-        <option value="games">ألعاب Xbox</option>
-        <option value="pass">Game Pass</option>
-        <option value="cards">بطاقات رقمية</option>
-        <option value="shared">حسابات مشتركة</option>
-      </select>
-
-      <select id="sort" class="filter" aria-label="ترتيب المنتجات">
-        <option value="default">الترتيب الافتراضي</option>
-        <option value="low">السعر: الأقل أولاً</option>
-        <option value="high">السعر: الأعلى أولاً</option>
-      </select>
-    </div>
-  </div>
-
- <div class="products" id="productGrid">
-  <div class="empty-state">جاري تحميل المنتجات...</div>
- </div>
-
- <div class="trust-strip">
-  🛡️ قبل تأكيد الطلب، بنراجع معك السعر والتوفر ونوع الحساب وطريقة التفعيل — عشان تكون كل التفاصيل واضحة.
+<section class="container section" id="categories">
+ <div class="section-head"><h2>تسوّق حسب <span>القسم</span></h2></div>
+ <div class="categories">
+  <button class="category-card" onclick="chooseCategory('cards')"><span class="category-icon">♧</span><strong>بطاقات رقمية</strong></button>
+  <button class="category-card" onclick="chooseCategory('games')"><span class="category-icon">🎮</span><strong>ألعاب Xbox</strong></button>
+  <button class="category-card" onclick="chooseCategory('pass')"><span class="category-icon">⚡</span><strong>Game Pass</strong></button>
+  <button class="category-card" onclick="chooseCategory('all')"><span class="category-icon">▦</span><strong>كل المنتجات</strong></button>
  </div>
 </section>
-<section class="payments-section" id="payments">
 
-<img
-  src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/level-up-payment-section-mockup.png"
-  alt="طرق الدفع المتاحة في LEVEL UP"
-  style="display:block;width:100%;max-width:900px;height:auto;margin:15px auto;border-radius:14px;"
->
-  
+<section class="container section" id="offers">
+ <div class="section-head"><h2>أحدث <span>العروض</span> 🔥</h2><a href="#catalog" onclick="showDiscounts()">عرض الكل</a></div>
+ <div class="offer-feature" id="featuredOffer">
+  <img src="https://raw.githubusercontent.com/mitabood-star/level-up-store/connect-supabase-admin/02-game-pass.jpg" alt="Game Pass">
+  <div><h3>عروض واشتراكات Game Pass</h3><p>اكتشف أحدث العروض المتوفرة</p><div class="offer-price">ابدأ التسوق</div></div>
+  <button class="round-arrow" onclick="showDiscounts()">›</button>
+ </div>
 </section>
-  
-<!-- LEVEL UP CLIQ PAYMENT WINDOW -->
-<div id="cliqOverlay" class="cliq-overlay">
-  <div class="cliq-modal">
 
-    <button class="cliq-close" onclick="closeCliqModal()">✕ إغلاق</button>
-
-    <h2>LEVEL UP</h2>
-    <h2>تفاصيل الدفع 💳</h2>
-    <p>إتمام طلبك عبر تحويل CliQ</p>
-
-    <div class="cliq-bank">
-      🏦 البنك العربي<br>
-      ARAB BANK<br>
-      <span>الدفع عبر CliQ</span>
-    </div>
-
-    <p>المبلغ المطلوب</p>
-    <div class="cliq-amount" id="cliqAmount">0.00 JOD</div>
-
-    <p>معرّف الدفع (CliQ)</p>
-    <div class="cliq-id">ALSHATTI22</div>
-
-    <button class="cliq-copy" onclick="copyCliqAlias()">
-      📋 نسخ معرّف الدفع
-    </button>
-<div class="proof-upload">
-  <label for="paymentProof">📸 ارفع صورة إثبات الدفع</label>
-  <input
-    type="file"
-    id="paymentProof"
-    accept="image/*"
-    required
-  >
-  <p>يجب إرفاق صورة الحوالة قبل إرسال الطلب</p>
-</div>
-    <button class="cliq-send" onclick="sendCliqOrder()">
-      تأكيد التحويل عبر واتساب
-      
-    </button>
-
-    <p class="cliq-note">
-      يتم تأكيد الطلب بعد التحقق من وصول الحوالة.
-    </p>
-
-  </div>
-</div>
-  
-<footer>
- <div class="wrap">
-  <strong>LEVEL UP Gaming Store</strong>
-  <p>العب أكثر، استمتع أكثر 🎮</p>
+<section class="container section" id="catalog">
+ <div class="section-head"><h2 id="catalogTitle">الألعاب الأكثر <span>طلباً</span> ⭐</h2><a href="#" onclick="chooseCategory('all');return false">عرض الكل</a></div>
+ <div class="catalog-tools">
+  <input id="search" class="control" type="search" placeholder="ابحث عن لعبة أو اشتراك...">
+  <select id="category" class="control" aria-label="القسم">
+   <option value="all">كل المنتجات</option><option value="games">ألعاب Xbox</option><option value="pass">Game Pass</option><option value="cards">بطاقات رقمية</option><option value="shared">حسابات مشتركة</option>
+  </select>
+  <select id="sort" class="control" aria-label="ترتيب المنتجات">
+   <option value="default">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option>
+  </select>
+  <select id="currency" class="control" aria-label="العملة">
+   <option value="JOD">🇯🇴 دينار أردني JOD</option><option value="OMR">🇴🇲 ريال عُماني OMR</option>
+  </select>
  </div>
-</footer>
-<div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+ <div class="product-grid" id="productGrid"><div class="empty">جاري تحميل المنتجات...</div></div>
+</section>
 
-<aside id="cartDrawer" class="cart-drawer">
- <div class="cart-header">
-  <h2>🛒 سلة التسوق <span id="drawerCartCount">0</span></h2>
-  <button onclick="closeCart()">✕</button>
+<section class="container section">
+ <div class="section-head"><h2>ليش تختار <span>LEVEL UP</span>؟</h2></div>
+ <div class="trust-grid">
+  <div class="trust-item"><b>✓</b>خدمة ومتابعة للطلب</div>
+  <div class="trust-item"><b>⚡</b>تفعيل سريع حسب نوع المنتج</div>
+  <div class="trust-item"><b>🛡</b>توضيح التفاصيل قبل الشراء</div>
  </div>
+</section>
 
- <div id="cartItems" class="cart-items">
-  <p class="cart-empty">سلتك فارغة حالياً 🎮</p>
- </div>
+<section class="container section" id="payments">
+ <div class="payments"><strong style="color:var(--green)">طرق الدفع</strong><br>الدفع عبر CliQ — راجع تفاصيل التحويل وأرفق إثبات الدفع عند إتمام الطلب.</div>
+</section>
+</main>
 
- <div class="cart-footer">
-  <div class="cart-total">
-   <span>الإجمالي</span>
-   <strong id="cartTotal">0.00 د.أ</strong>
-  </div>
-  <button class="checkout-btn" onclick="checkoutCart()">
-   إتمام الطلب عبر واتساب
-  </button>
- </div>
+<footer><div class="container"><strong>LEVEL UP Gaming Store</strong><p>العب أكثر، استمتع أكثر 🎮</p><p>© LEVEL UP</p></div></footer>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+ <a class="active" href="#home"><span>⌂</span><small>الرئيسية</small></a>
+ <a href="#categories"><span>▦</span><small>الأقسام</small></a>
+ <a href="#catalog" onclick="showFavorites();return false"><span>♡</span><small>المفضلة</small></a>
+ <a href="#" onclick="openCart();return false"><span>🛒</span><small>السلة</small></a>
+ <a href="https://wa.me/962790984231"><span>☏</span><small>تواصل</small></a>
+</nav>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer">
+ <div class="drawer-head"><h2>🛒 سلة التسوق <span id="drawerCount">0</span></h2><button class="close-btn" onclick="closeCart()">إغلاق ✕</button></div>
+ <div class="drawer-items" id="cartItems"><div class="empty">سلتك فارغة حالياً 🎮</div></div>
+ <div class="drawer-foot"><div class="total-line"><span>الإجمالي</span><strong id="cartTotal">0.00 JOD</strong></div><button class="checkout-btn" onclick="checkoutCart()">إتمام الطلب</button></div>
 </aside>
+
+<div class="modal" id="paymentModal">
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>إتمام الطلب</h2><button class="close-btn" onclick="closePayment()">✕</button></div>
+  <p>حوّل المبلغ المطلوب عبر CliQ، ثم أرفق صورة إثبات الدفع لإرسال الطلب.</p>
+  <div class="payment-box">
+   <div>البنك العربي · CliQ</div>
+   <div class="payment-amount" id="paymentAmount">0.00 JOD</div>
+   <div style="margin-top:10px">معرّف الدفع: <strong>ALSHATTI22</strong></div>
+   <button class="copy-btn" onclick="copyCliq()">نسخ معرّف الدفع</button>
+  </div>
+  <label for="paymentProof">صورة إثبات الدفع</label>
+  <input class="file-input" id="paymentProof" type="file" accept="image/*">
+  <p id="paymentMessage">سيتم حفظ إثبات الدفع وإرسال تفاصيل الطلب عبر واتساب.</p>
+  <button class="checkout-btn" id="confirmPayment" onclick="sendCliqOrder()">تأكيد التحويل عبر واتساب</button>
+ </div>
+</div>
+
 <script>
 const SUPABASE_URL="https://miiuhfafabjwtiirirpk.supabase.co";
 const SUPABASE_KEY="sb_publishable_bhRWwfsgSTnU0YB7xUWywA_6LiL5qPh";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const grid=document.getElementById("productGrid");
 const search=document.getElementById("search");
 const category=document.getElementById("category");
 const sort=document.getElementById("sort");
-
+const currency=document.getElementById("currency");
 let allProducts=[];
+let cart=[];
+let favorites=new Set();
 
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function getCategory(p){
- const t=(p.product_type||"").toLowerCase().trim();
-
- if(t==="shared_account") return "shared";
- if(t==="personal_account") return "games";
- if(t==="subscription") return "pass";
- if(t==="gift_card") return "cards";
-
- const c=(p.category||"").toLowerCase().trim();
-
- if(c.includes("shared") || c.includes("مشترك")) return "shared";
- if(c.includes("games") || c.includes("ألعاب")) return "games";
- if(c.includes("pass")) return "pass";
- if(c.includes("card") || c.includes("بطاق")) return "cards";
-
+ const t=String(p.product_type||"").toLowerCase().trim();
+ if(t==="shared_account")return "shared";
+ if(t==="personal_account")return "games";
+ if(t==="subscription")return "pass";
+ if(t==="gift_card")return "cards";
+ const c=String(p.category||"").toLowerCase();
+ if(c.includes("shared")||c.includes("مشترك"))return "shared";
+ if(c.includes("games")||c.includes("ألعاب"))return "games";
+ if(c.includes("pass"))return "pass";
+ if(c.includes("card")||c.includes("بطاق"))return "cards";
  return "other";
 }
-function getCategoryName(p){
- const t=(p.product_type||"").toLowerCase();
- if(t==="personal_account")return "تفعيل مباشر";
- if(t==="shared_account")return "حساب مشترك";
- if(t==="subscription")return "Game Pass";
- if(t==="gift_card")return "بطاقة رقمية";
- return "أخرى";
+function categoryName(p){return ({games:"ألعاب Xbox",pass:"Game Pass",cards:"بطاقات رقمية",shared:"حسابات مشتركة",other:"منتجات أخرى"})[getCategory(p)];}
+function activeDiscount(p){return p.discount_active===true&&p.discount_price!==null&&Number(p.discount_price)>0&&Number(p.discount_price)<Number(p.price)&&p.discount_ends_at&&new Date(p.discount_ends_at).getTime()>Date.now();}
+function productPrice(p){return activeDiscount(p)?Number(p.discount_price):Number(p.price);}
+function formatPrice(n){
+ const value=Number(n)||0;
+ return currency.value==="OMR"?(value*0.543).toFixed(3)+" OMR":value.toFixed(2)+" JOD";
 }
-
-function activeDiscount(p){
- return p.discount_active===true &&
- p.discount_price!==null &&
- Number(p.discount_price)>0 &&
- Number(p.discount_price)<Number(p.price) &&
- p.discount_ends_at &&
- new Date(p.discount_ends_at).getTime()>Date.now();
+function chooseCategory(type){
+ window.onlyDiscounts=false;
+ window.onlyFavorites=false;
+ document.getElementById("catalogTitle").innerHTML='الألعاب الأكثر <span>طلباً</span> ⭐';
+ category.value=type;
+ renderProducts();
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
 }
-
-function safeText(value){
- return String(value??"").replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
-}
-
-  function formatPrice(amount){
-  const currency = document.getElementById("currency").value;
-
-  if(currency === "OMR"){
-    return (Number(amount) * 0.543).toFixed(3) + " OMR";
-  }
-
-  return Number(amount).toFixed(2) + " JOD";
-}
-window.showOnlyDiscounts = false;
-
 function showDiscounts(){
-  window.showOnlyDiscounts = true;
-  category.value = "all";
-  search.value = "";
-  renderProducts();
-  document.getElementById("products").scrollIntoView({
-    behavior:"smooth"
-  });
+ window.onlyDiscounts=true;
+ category.value="all";
+ search.value="";
+ renderProducts();
+ document.getElementById("catalogTitle").innerHTML='أحدث <span>العروض</span> 🔥';
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
 }
-function changeCurrency(){
-  renderProducts();
+function showFavorites(){
+ window.onlyFavorites=true;
+ window.onlyDiscounts=false;
+ category.value="all";
+ search.value="";
+ renderProducts();
+ document.getElementById("catalogTitle").innerHTML='قائمة <span>المفضلة</span> ♥';
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
 }
-  function renderProducts(){
+function toggleFavorite(id){
+ const key=String(id);
+ favorites.has(key)?favorites.delete(key):favorites.add(key);
+ renderProducts();
+}
+function renderProducts(){
  let list=[...allProducts];
-    if(window.showOnlyDiscounts) list=list.filter(p=>activeDiscount(p));
+ if(window.onlyDiscounts)list=list.filter(activeDiscount);
+ if(window.onlyFavorites)list=list.filter(p=>favorites.has(String(p.id)));
  const q=search.value.trim().toLowerCase();
  const cat=category.value;
-
- list=list.filter(p=>{
-  const matchesText=(p.name||"").toLowerCase().includes(q)||
-  (p.description||"").toLowerCase().includes(q);
-  return matchesText&&(cat==="all"||getCategory(p)===cat);
- });
-
- if(sort.value==="low"){
-  list.sort((a,b)=>(activeDiscount(a)?Number(a.discount_price):Number(a.price))-
-  (activeDiscount(b)?Number(b.discount_price):Number(b.price)));
- }
- if(sort.value==="high"){
-  list.sort((a,b)=>(activeDiscount(b)?Number(b.discount_price):Number(b.price))-
-  (activeDiscount(a)?Number(a.discount_price):Number(a.price)));
- }
-
- grid.innerHTML="";
-
- if(!list.length){
-  grid.innerHTML='<div class="empty-state">ما لقينا منتجات بهذا البحث حالياً 🎮</div>';
-  return;
- }
-
- const categoryOrder=["games","pass","shared","cards","other"];
-
-list.sort((a,b)=>
- categoryOrder.indexOf(getCategory(a))-categoryOrder.indexOf(getCategory(b))
-);
-
-let lastCategory="";
-
-list.forEach(p=>{
- const currentCategory=getCategory(p);
-
- if(currentCategory!==lastCategory){
-  const heading=document.createElement("div");
-  heading.className="product-group-title";
-  heading.textContent={
-   games:"🎮 ألعاب Xbox",
-   pass:"🟢 Game Pass",
-   shared:"👥 حساب مشترك",
-   cards:"🎁 بطاقات رقمية",
-   other:"📦 منتجات أخرى"
-  }[currentCategory];
-
-  grid.appendChild(heading);
-  lastCategory=currentCategory;
- }
-  const discounted=activeDiscount(p);
-  const price=discounted?Number(p.discount_price):Number(p.price);
-  const image=p.image_url||"";
-  const title=safeText(p.name);
-  const desc=safeText(p.description||"");
-  const catName=safeText(getCategoryName(p));
-
-  const message="مرحبا LEVEL UP، بدي أطلب: "+(p.name||"منتج")+
-  " - السعر: "+formatPrice(price);
-
-  const discountPercent=discounted && Number(p.price)>0
-    ? Math.max(0,Math.round((Number(p.price)-Number(p.discount_price))/Number(p.price)*100))
-    : 0;
-
-  const card=document.createElement("article");
-  card.className="product";
-
-  const media=document.createElement("div");
-  media.className="product-media";
-
-  const img=document.createElement("img");
-  img.src=image||"";
-  img.alt=title;
-  img.loading="lazy";
-  img.onerror=function(){this.style.display="none"};
-  media.appendChild(img);
-
-  if(discounted && discountPercent>0){
-    const badge=document.createElement("div");
-    badge.className="discount-percent-badge";
-    badge.innerHTML='<span>خصم</span><strong>-'+discountPercent+'%</strong>';
-    media.appendChild(badge);
-  }
-
-  const body=document.createElement("div");
-  body.className="product-body";
-
-  body.innerHTML=`
-   <h3>${title}</h3>
-   <div class="desc">${desc}</div>
-   <span class="category-tag">${catName}</span>
-   <div class="price-row">
-    <span class="price">${formatPrice(price)}</span>
-    ${discounted? `<span class="old-price">${formatPrice(p.price)}</span>`:""}
+ list=list.filter(p=>(String(p.name||"").toLowerCase().includes(q)||String(p.description||"").toLowerCase().includes(q))&&(cat==="all"||getCategory(p)===cat));
+ if(sort.value==="low")list.sort((a,b)=>productPrice(a)-productPrice(b));
+ if(sort.value==="high")list.sort((a,b)=>productPrice(b)-productPrice(a));
+ else if(sort.value==="default")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ if(!list.length){grid.innerHTML='<div class="empty">ما لقينا منتجات بهذا الاختيار حالياً 🎮</div>';return;}
+ grid.innerHTML=list.map(p=>{
+  const discounted=activeDiscount(p),price=productPrice(p),pct=discounted?Math.round((Number(p.price)-price)/Number(p.price)*100):0;
+  const img=safeText(p.image_url||"");
+  return `<article class="product-card">
+   <div class="product-image">${img?`<img src="${img}" alt="${safeText(p.name)}" loading="lazy" onerror="this.style.display='none'">`:"🎮"}
+    ${discounted?`<span class="discount-badge">-${pct}%</span>`:""}
+    <button class="favorite-btn ${favorites.has(String(p.id))?"active":""}" onclick="toggleFavorite('${safeText(p.id)}')" aria-label="المفضلة">♥</button>
    </div>
-   ${discounted?'<div class="discount-note"><span class="discount-label">ينتهي خلال</span><strong class="discount-countdown" data-ends="'+new Date(p.discount_ends_at).getTime()+'">--:--:--</strong></div>':""}
-   <button class="buy" onclick="addToCart('${p.id}')">
-    <svg class="buy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-    <span>أضف للسلة</span>
-   </button>
-  `;
-
-  card.append(media,body);
-  grid.appendChild(card);
- });
+   <div class="product-info">
+    <h3>${safeText(p.name)}</h3>
+    <div class="product-desc">${safeText(p.description||"")}</div>
+    <span class="product-tag">${categoryName(p)}</span>
+    <div class="price-line"><span class="price">${formatPrice(price)}</span>${discounted?`<span class="old-price">${formatPrice(p.price)}</span>`:""}</div>
+    <button class="add-btn" onclick="addToCart('${safeText(p.id)}')">＋ أضف للسلة</button>
+   </div>
+  </article>`;
+ }).join("");
 }
- function updateDiscountCountdowns(){
- const timers=document.querySelectorAll(".discount-countdown");
- let expired=false;
-
- timers.forEach(timer=>{
-  const remaining=Number(timer.dataset.ends)-Date.now();
-
-  if(remaining<=0){
-   expired=true;
-   return;
-  }
-
-  const totalHours=Math.floor(remaining/3600000);
-  const days=Math.floor(totalHours/24);
-  const hours=totalHours%24;
-
-  timer.textContent=days+" يوم و "+hours+" ساعة";
- });
-
- if(expired)renderProducts();
-}
- async function loadProducts(){
- grid.innerHTML='<div class="empty-state">جاري تحميل المنتجات...</div>';
-
- const {data,error}=await db.from("products")
-  .select("*")
-  
-  .order("created_at",{ascending:false});
-
- if(error){
-  console.error(error);
-  grid.innerHTML='<div class="empty-state">تعذر تحميل المنتجات. تأكد من إعدادات صلاحيات عرض المنتجات في Supabase.</div>';
-  return;
- }
-
+async function loadProducts(){
+ grid.innerHTML='<div class="empty">جاري تحميل المنتجات...</div>';
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);grid.innerHTML='<div class="empty">تعذر تحميل المنتجات. تحقق من اتصال Supabase وصلاحيات عرض المنتجات.</div>';return;}
  allProducts=data||[];
-
-try {
-  renderProducts();
-} catch (e) {
-  console.error("Product display error:", e);
-  grid.innerHTML =
-    '<div class="empty-state">خطأ في عرض المنتجات: ' +
-    String(e.message) + '</div>';
+ renderProducts();
+ updateFeaturedOffer();
 }
+function updateFeaturedOffer(){
+ const offer=allProducts.find(activeDiscount);
+ if(!offer)return;
+ const box=document.getElementById("featuredOffer");
+ box.innerHTML=`<img src="${safeText(offer.image_url||"")}" alt="${safeText(offer.name)}">
+ <div><h3>${safeText(offer.name)}</h3><p>عرض لفترة محدودة</p><div class="offer-price">${formatPrice(productPrice(offer))}</div></div>
+ <button class="round-arrow" onclick="addToCart('${safeText(offer.id)}')">＋</button>`;
 }
-
-search.addEventListener("input",renderProducts);
-category.addEventListener("change",function(){
-  window.showOnlyDiscounts = false;
-  renderProducts();
-});
+function addToCart(id){
+ const p=allProducts.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ const existing=cart.find(x=>String(x.id)===String(id));
+ if(existing)existing.quantity++;
+ else cart.push({...p,quantity:1});
+ renderCart();openCart();
+}
+function changeQty(id,delta){
+ const item=cart.find(x=>String(x.id)===String(id));
+ if(!item)return;
+ item.quantity+=delta;
+ if(item.quantity<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+ renderCart();
+}
+function removeCartItem(id){cart=cart.filter(x=>String(x.id)!==String(id));renderCart();}
+function cartTotal(){return cart.reduce((sum,p)=>sum+productPrice(p)*p.quantity,0);}
+function renderCart(){
+ const count=cart.reduce((s,p)=>s+p.quantity,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("drawerCount").textContent=count;
+ const holder=document.getElementById("cartItems");
+ if(!cart.length)holder.innerHTML='<div class="empty">سلتك فارغة حالياً 🎮</div>';
+ else holder.innerHTML=cart.map(p=>`<div class="cart-row">
+ <img src="${safeText(p.image_url||"")}" alt="">
+ <div><strong>${safeText(p.name)}</strong><small>${formatPrice(productPrice(p))}</small>
+ <div class="qty-controls"><button onclick="changeQty('${safeText(p.id)}',-1)">−</button><b>${p.quantity}</b><button onclick="changeQty('${safeText(p.id)}',1)">+</button></div></div>
+ <button class="remove-btn" onclick="removeCartItem('${safeText(p.id)}')">×</button>
+ </div>`).join("");
+ document.getElementById("cartTotal").textContent=formatPrice(cartTotal());
+}
+function openCart(){document.getElementById("cartOverlay").style.display="block";document.getElementById("cartDrawer").classList.add("open");}
+function closeCart(){document.getElementById("cartOverlay").style.display="none";document.getElementById("cartDrawer").classList.remove("open");}
+function checkoutCart(){
+ if(!cart.length){alert("السلة فارغة");return;}
+ document.getElementById("paymentAmount").textContent=cartTotal().toFixed(2)+" JOD";
+ document.getElementById("paymentModal").style.display="flex";
+}
+function closePayment(){document.getElementById("paymentModal").style.display="none";}
+async function copyCliq(){
+ try{await navigator.clipboard.writeText("ALSHATTI22");alert("تم نسخ معرّف CliQ");}
+ catch(e){alert("معرّف الدفع: ALSHATTI22");}
+}
+async function sendCliqOrder(){
+ if(!cart.length)return;
+ const file=document.getElementById("paymentProof").files[0];
+ if(!file){alert("يرجى إرفاق صورة إثبات الدفع أولاً");return;}
+ if(!file.type.startsWith("image/")){alert("يرجى اختيار صورة صحيحة");return;}
+ if(file.size>5*1024*1024){alert("حجم الصورة يجب ألا يتجاوز 5 ميجابايت");return;}
+ const button=document.getElementById("confirmPayment");
+ button.disabled=true;button.textContent="جاري تجهيز الطلب...";
+ const total=cartTotal();
+ const items=cart.map(p=>({product_id:String(p.id),name:String(p.name),quantity:Number(p.quantity),unit_price:Number(productPrice(p))}));
+ try{
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+  const path=crypto.randomUUID()+"."+ext;
+  const {error:uploadError}=await db.storage.from("payment-proofs").upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {error:orderError}=await db.from("orders").insert({
+   items:items,total:Number(total.toFixed(2)),currency:"JOD",payment_method:"CliQ",
+   payment_alias:"ALSHATTI22",payment_proof_path:path,status:"pending"
+  });
+  if(orderError)throw orderError;
+  let message="طلب جديد من LEVEL UP Gaming Store\n";
+  items.forEach(p=>message+=p.name+" × "+p.quantity+" = "+(p.unit_price*p.quantity).toFixed(2)+" JOD\n");
+  message+="\nالإجمالي: "+total.toFixed(2)+" JOD";
+  message+="\nطريقة الدفع: CliQ\nمعرّف الدفع: ALSHATTI22";
+  message+="\nإثبات الدفع محفوظ في Supabase\nمسار الإثبات: "+path;
+  window.location.href="https://wa.me/962790984231?text="+encodeURIComponent(message);
+ }catch(error){
+  alert("تعذر إرسال الطلب: "+error.message);
+  button.disabled=false;button.textContent="تأكيد التحويل عبر واتساب";
+ }
+}
+search.addEventListener("input",()=>{window.onlyFavorites=false;renderProducts();});
+category.addEventListener("change",()=>{window.onlyDiscounts=false;window.onlyFavorites=false;renderProducts();});
 sort.addEventListener("change",renderProducts);
-
-let shoppingCart = [];
-
-function getCartPrice(p) {
-  return activeDiscount(p)
-    ? Number(p.discount_price)
-    : Number(p.price);
-}
-
-function addToCart(productId) {
-  const product = allProducts.find(
-    p => String(p.id) === String(productId)
-  );
-
-  if (!product) {
-    alert("المنتج غير موجود");
-    return;
-  }
-
-  const existing = shoppingCart.find(
-    item => String(item.id) === String(productId)
-  );
-
-  if (existing) {
-    existing.quantity++;
-  } else {
-    shoppingCart.push({
-      ...product,
-      quantity: 1
-    });
-  }
-
-  renderCart();
-  openCart();
-}
-
-function openCart() {
-  const drawer = document.getElementById("cartDrawer");
-  const overlay = document.getElementById("cartOverlay");
-
-  drawer.style.transform = "translateX(0)";
-  overlay.style.display = "block";
-}
-
-  function closeCart() {
-  const drawer = document.getElementById("cartDrawer");
-  const overlay = document.getElementById("cartOverlay");
-
-  drawer.style.transform = "translateX(110%)";
-  overlay.style.display = "none";
-}
-
-function toggleCart() {
-  const drawer = document.getElementById("cartDrawer");
-  const overlay = document.getElementById("cartOverlay");
-
-  const isOpen = drawer.style.transform === "translateX(0px)" ||
-                 drawer.style.transform === "translateX(0)";
-
-  if (isOpen) {
-    closeCart();
-  } else {
-    openCart();
-  }
-}
-
-function changeCartQty(id, amount) {
-  const item = shoppingCart.find(
-    p => String(p.id) === String(id)
-  );
-
-  if (!item) return;
-
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    shoppingCart = shoppingCart.filter(
-      p => String(p.id) !== String(id)
-    );
-  }
-
-  renderCart();
-}
-
-function removeFromCart(id) {
-  shoppingCart = shoppingCart.filter(
-    p => String(p.id) !== String(id)
-  );
-
-  renderCart();
-}
-
-function renderCart() {
-  const items = document.getElementById("cartItems");
-  const count = document.getElementById("drawerCartCount");
-  const totalElement = document.getElementById("cartTotal");
-
-  const totalCount = shoppingCart.reduce(
-    (sum, p) => sum + p.quantity, 0
-  );
-
-  count.textContent = totalCount;
-
-  if (!shoppingCart.length) {
-    items.innerHTML =
-      '<p class="cart-empty">🛒 سلتك فارغة حالياً</p>';
-
-    totalElement.textContent = formatPrice(0);
-    return;
-  }
-
-  let total = 0;
-
-  items.innerHTML = shoppingCart.map(p => {
-    const price = getCartPrice(p);
-    total += price * p.quantity;
-
-    return `
-      <div class="cart-item">
-        <img src="${safeText(p.image_url || "")}"
-             alt="${safeText(p.name)}">
-
-        <div class="cart-item-info">
-          <strong>${safeText(p.name)}</strong>
-          <p>${formatPrice(price)}</p>
-
-          <button data-cart-action="minus"
-                  data-cart-id="${safeText(p.id)}">−</button>
-
-          <span>${p.quantity}</span>
-
-          <button data-cart-action="plus"
-                  data-cart-id="${safeText(p.id)}">+</button>
-
-          <button data-cart-action="remove"
-                  data-cart-id="${safeText(p.id)}">🗑️</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  totalElement.textContent = formatPrice(total);
-}
-
-document.getElementById("cartItems").addEventListener(
-  "click", function(event) {
-    const button = event.target.closest("[data-cart-action]");
-    if (!button) return;
-
-    const id = button.dataset.cartId;
-    const action = button.dataset.cartAction;
-
-    if (action === "plus") changeCartQty(id, 1);
-    if (action === "minus") changeCartQty(id, -1);
-    if (action === "remove") removeFromCart(id);
-  }
-);
-
-
-
-function checkoutCart() {
-  if (!shoppingCart.length) {
-    alert("السلة فارغة!");
-    return;
-  }
-
-  const total = shoppingCart.reduce(
-    (sum, p) => sum + getCartPrice(p) * p.quantity,
-    0
-  );
-
-  document.getElementById("cliqAmount").textContent =
-    formatPrice(total);
-
-  document.getElementById("cliqOverlay").style.display = "flex";
-}
-
-function closeCliqModal() {
-  document.getElementById("cliqOverlay").style.display = "none";
-}
-  
-async function sendCliqOrder() {
-  if (!shoppingCart.length) return;
-
-  const proofInput = document.getElementById("paymentProof");
-  const proofFile = proofInput?.files?.[0];
-
-  if (!proofFile) {
-    alert("يرجى إرفاق صورة إثبات الدفع أولاً");
-    return;
-  }
-
-  if (!proofFile.type.startsWith("image/")) {
-    alert("يرجى اختيار صورة صحيحة");
-    return;
-  }
-
-  if (proofFile.size > 5 * 1024 * 1024) {
-    alert("حجم الصورة يجب ألا يتجاوز 5 ميجابايت");
-    return;
-  }
-
-  const button = document.querySelector(".cliq-send");
-
-  if (button) {
-    button.disabled = true;
-    button.textContent = "جاري رفع إثبات الدفع...";
-  }
-
-  const total = shoppingCart.reduce(
-    (sum, p) => sum + getCartPrice(p) * p.quantity,
-    0
-  );
-
-  const orderItems = shoppingCart.map(p => ({
-    product_id: String(p.id),
-    name: String(p.name),
-    quantity: Number(p.quantity),
-    unit_price: Number(getCartPrice(p))
-  }));
-
-  try {
-    const fileExt = proofFile.name.split(".").pop().toLowerCase();
-    const filePath = crypto.randomUUID() + "." + fileExt;
-
-    const { error: uploadError } = await db.storage
-      .from("payment-proofs")
-      .upload(filePath, proofFile, {
-        contentType: proofFile.type,
-        upsert: false
-      });
-
-    if (uploadError) throw uploadError;
-
-    if (button) button.textContent = "جاري حفظ الطلب...";
-
-    const { error: orderError } = await db
-      .from("orders")
-      .insert({
-        items: orderItems,
-        total: Number(total.toFixed(2)),
-        currency: "JOD",
-        payment_method: "CliQ",
-        payment_alias: "ALSHATTI22",
-        payment_proof_path: filePath,
-        status: "pending"
-      });
-
-    if (orderError) throw orderError;
-
-    let message = "طلب جديد من LEVEL UP Gaming Store\n";
-
-    orderItems.forEach(p => {
-      message += p.name + " × " + p.quantity +
-        " = " + formatPrice(p.unit_price * p.quantity) + "\n";
-    });
-
-    message += "\nالإجمالي: " + formatPrice(total);
-    message += "\nطريقة الدفع: CliQ";
-    message += "\nمعرّف الدفع: ALSHATTI22";
-    message += "\nإثبات الدفع محفوظ في Supabase";
-    message += "\nمسار الإثبات: " + filePath;
-
-    window.location.href =
-      "https://wa.me/962790984231?text=" +
-      encodeURIComponent(message);
-
-  } catch (error) {
-    alert("تعذر إرسال الطلب: " + error.message);
-
-    if (button) {
-      button.disabled = false;
-      button.textContent = "تأكيد التحويل عبر واتساب";
-    }
-  }
-}
-
-  
-
-document.getElementById("currency").addEventListener(
-  "change", renderCart
-);
-
-renderCart();
-  
+currency.addEventListener("change",()=>{renderProducts();renderCart();updateFeaturedOffer();});
 loadProducts();
- setInterval(updateDiscountCountdowns,1000);
+renderCart();
 </script>
 </body>
 </html>
