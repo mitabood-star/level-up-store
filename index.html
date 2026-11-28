@@ -73,8 +73,12 @@ button{cursor:pointer}
 .hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:#786f5e}
 .hero-dots button.active{width:24px;background:var(--accent)}
 .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:5px auto 22px}
-.trust-item{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid #3a342a;border-radius:13px;background:#111111;color:#d0ccc4;font-size:11px}
-.trust-item b{color:var(--accent);font-size:17px}
+.trust-item{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;min-height:82px;padding:15px 12px;overflow:hidden;border:1px solid #a87824;border-radius:20px;background:linear-gradient(145deg,#191919 0%,#080808 72%);color:#fff;font-size:clamp(11px,1.1vw,14px);font-weight:800;box-shadow:inset 0 1px 0 #ffffff12,0 8px 24px #0008;transition:transform .22s,border-color .22s,box-shadow .22s}
+.trust-item:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 0%,#d6a43a20,transparent 60%);pointer-events:none}
+.trust-item:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f4b72e,transparent);box-shadow:0 0 12px #e6a21b;opacity:.8}
+.trust-item:hover{transform:translateY(-3px);border-color:#f0bd4e;box-shadow:inset 0 1px 0 #ffffff18,0 10px 28px #d6a43a18}
+.trust-item .trust-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3a2b12,#17120a);border:1px solid #bd8a2d;color:#ffd36a;font-size:23px;font-weight:900;text-shadow:0 0 12px #d6a43a88}
+.trust-item .xbox-icon{font-family:Arial,sans-serif;font-size:26px;border-radius:50%;background:linear-gradient(145deg,#f8f8f8,#c9c9c9);color:#111;text-shadow:none;border-color:#fff}
 .section{padding:24px 0}
 .section-header{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
 .section-title{font-size:23px;margin:0;font-weight:900}
@@ -164,7 +168,7 @@ button{cursor:pointer}
  .hero{padding:14px 0 12px}.hero-frame{height:500px;border-radius:18px}.hero-slide{grid-template-columns:1fr;padding:25px 27px 48px;text-align:center;align-content:center;gap:4px}
  .hero-copy{margin:auto}.hero-mascot{width:min(88%,310px);max-height:220px;margin:4px auto 0;object-fit:contain}.hero-copy p{font-size:11px}.hero h1,.hero h2{font-size:32px;margin:10px 0}.hero-cta{justify-content:center;margin-top:16px}.hero-art{min-height:205px;max-height:220px}.orbit{width:120px;height:120px;box-shadow:0 0 0 15px #d6a43a08,0 0 0 30px #d6a43a05}.orbit-inner{width:88px;height:88px;font-size:42px}
  .hero-controls{inset-inline:8px}.hero-controls button{width:31px;height:31px}
- .trust-strip{gap:6px;margin-bottom:12px}.trust-item{padding:10px 5px;gap:5px;font-size:9px;text-align:center;flex-direction:column}.trust-item b{font-size:15px}
+ .trust-strip{gap:8px;margin-bottom:12px}.trust-item{min-height:78px;padding:10px 5px;gap:6px;font-size:9px;text-align:center;flex-direction:column;border-radius:15px}.trust-item .trust-icon{width:32px;height:32px;flex-basis:32px;border-radius:10px;font-size:19px}.trust-item .xbox-icon{font-size:21px}
  .section{padding:18px 0}.section-title{font-size:19px}.section-subtitle{font-size:10px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{aspect-ratio:1.45/1;border-radius:13px}.category-info{right:11px;bottom:11px}.category-info strong{font-size:12px}.category-info small{font-size:9px}.category-arrow{left:10px;bottom:12px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-rail{grid-auto-columns:calc((100% - 9px)/2);gap:9px}.product-cover{height:135px}.product-content{padding:10px}.product-title{font-size:11px;min-height:38px}.product-description{font-size:9px;min-height:32px}.product-price{font-size:14px}.add-button{font-size:10px;padding:9px 8px}.product-bottom{align-items:stretch;flex-direction:column}.add-button{width:100%}
  .toolbar{gap:7px}.toolbar input{flex-basis:100%}.toolbar select{flex:1;min-width:0;font-size:10px;padding:0 7px}
@@ -214,11 +218,11 @@ button{cursor:pointer}
    </article>
    <article class="hero-slide">
     <div class="hero-copy"><div class="hero-kicker">XBOX GAME PASS</div><h2>مكتبة أكبر<br><em>ومتعة أكثر</em></h2><p>اختار مدة اشتراكك واستمتع بعالم من الألعاب والتجارب الجديدة.</p><div class="hero-cta"><a class="primary-btn" href="#catalog" onclick="selectCategory('pass')">اكتشف الاشتراكات ←</a><a class="secondary-btn" href="#categories">كل الأقسام</a></div></div>
-    <div class="hero-art"><div class="orbit"><div class="orbit-inner">🟩</div></div></div>
+    <div class="hero-art"><img class="hero-mascot" src="level-up-mascot.png" alt="تمساح LEVEL UP الرسمي" loading="eager"></div>
    </article>
    <article class="hero-slide">
     <div class="hero-copy"><div class="hero-kicker">DIGITAL GAMES & CARDS</div><h2>لعبتك الجاية<br><em>بتستناك هون</em></h2><p>تصفح المنتجات المتوفرة وشوف الأسعار والتفاصيل قبل ما تضيف للسلة.</p><div class="hero-cta"><a class="primary-btn" href="#catalog">شوف المنتجات ←</a><a class="secondary-btn" href="https://wa.me/962790984231" target="_blank" rel="noopener">اطلب عبر واتساب</a></div></div>
-    <div class="hero-art"><div class="orbit"><div class="orbit-inner">⚡</div></div></div>
+    <div class="hero-art"><img class="hero-mascot" src="level-up-mascot.png" alt="تمساح LEVEL UP الرسمي" loading="eager"></div>
    </article>
   </div>
   <div class="hero-controls"><button onclick="moveHero(-1)" aria-label="الشريحة السابقة">‹</button><button onclick="moveHero(1)" aria-label="الشريحة التالية">›</button></div>
@@ -226,7 +230,9 @@ button{cursor:pointer}
  </div>
 </section>
 <div class="wrap trust-strip">
- <div class="trust-item"><b>⚡</b><span>تفعيل ومتابعة سريعة</span></div><div class="trust-item"><b>🛡️</b><span>دعم قبل وبعد الطلب</span></div><div class="trust-item"><b>🎮</b><span>منتجات لعالم Xbox</span></div>
+ <div class="trust-item"><b class="trust-icon">⚡</b><span>تفعيل ومتابعة سريعة</span></div>
+ <div class="trust-item"><b class="trust-icon">🎧</b><span>دعم قبل وبعد الطلب</span></div>
+ <div class="trust-item"><b class="trust-icon xbox-icon">X</b><span>منتجات Xbox</span></div>
 </div>
 <section class="wrap section" id="categories">
  <div class="section-header"><div><h2 class="section-title">تسوّق حسب القسم</h2><p class="section-subtitle">اختار نوع المنتج اللي بتدور عليه</p><div class="heading-mark"></div></div></div>
