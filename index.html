@@ -2349,25 +2349,65 @@ background:
     border-bottom:1px solid #18301f;
   }
 
-  .top-links,.top-menu {
-    display:none !important;
+/* LEVEL UP - MIDNIGHT PURPLE MOBILE DESIGN */
+
+.mobile-bottom-nav { display:none; }
+
+@media(max-width:700px) {
+  :root {
+    --bg:#09080f;
+    --card:#15121f;
+    --purple:#a855f7;
+    --purple2:#7c3aed;
+    --silver:#e6e2ee;
   }
 
+  body {
+    background:var(--bg) !important;
+    color:#fff !important;
+    padding-bottom:88px !important;
+  }
+
+  .top-header {
+    position:sticky !important;
+    top:0;
+    z-index:900;
+    background:rgba(9,8,15,.97) !important;
+    border-bottom:1px solid #30213f !important;
+    backdrop-filter:blur(12px);
+  }
+
+  .top-links,.top-menu { display:none !important; }
+
   .logo {
-    color:white !important;
+    color:#fff !important;
+    font-size:25px !important;
+    text-shadow:0 0 15px #a855f755 !important;
   }
 
   .logo span {
-    color:#39ff00 !important;
+    color:#c084fc !important;
+    text-shadow:0 0 12px #a855f7 !important;
   }
 
-  .hero {
-    display:none !important;
+  .cart-icon {
+    background:#21162e !important;
+    border:1px solid #7542a0 !important;
+    border-radius:13px !important;
+    color:#fff !important;
   }
+
+  .hero { display:none !important; }
 
   .premium-home {
     width:94% !important;
-    margin:12px auto !important;
+    margin:13px auto 18px !important;
+  }
+
+  .premium-discount img {
+    border:1px solid #7041a0 !important;
+    border-radius:17px !important;
+    box-shadow:0 8px 28px #7c3aed25 !important;
   }
 
   .premium-services {
@@ -2376,61 +2416,141 @@ background:
 
   #mobile-category-section {
     width:94%;
-    margin:20px auto;
+    margin:20px auto 24px;
   }
 
   #mobile-category-section h2 {
-    display:none;
+    display:block !important;
+    color:#fff;
+    font-size:17px;
+    margin:0 0 13px;
   }
 
   .mobile-category-grid {
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:8px;
+    gap:9px;
   }
 
   .mobile-category-grid button {
-    background:linear-gradient(145deg,#101b13,#050805);
-    border:1px solid #193522;
-    border-radius:15px;
-    padding:10px 3px;
-    color:white;
+    min-width:0;
+    min-height:94px;
+    background:linear-gradient(145deg,#21172e,#100d18) !important;
+    border:1px solid #49305f !important;
+    border-radius:16px !important;
+    padding:12px 3px !important;
+    color:#fff !important;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:8px;
+    justify-content:center;
+    gap:9px;
+    box-shadow:0 5px 16px #0005;
+  }
+
+  .mobile-category-grid button:active {
+    transform:scale(.96);
+    border-color:#c084fc !important;
   }
 
   .mobile-category-grid img {
-    width:34px;
-    height:34px;
+    width:38px;
+    height:38px;
     object-fit:contain;
   }
 
   .mobile-category-grid span {
     font-size:10px;
-    font-weight:bold;
+    font-weight:800;
+    color:#eee7f7;
+  }
+
+  #products {
+    width:94% !important;
+    margin:22px auto !important;
+  }
+
+  .catalog-heading h2 {
+    color:#fff !important;
+    font-size:19px !important;
+  }
+
+  .catalog-heading h2 span {
+    color:#c084fc !important;
+  }
+
+  .catalog-heading-line {
+    background:linear-gradient(90deg,#a855f7,transparent) !important;
+    height:2px !important;
+  }
+
+  .catalog-controls {
+    gap:9px !important;
+  }
+
+  .catalog-controls input,
+  .catalog-controls select,
+  .catalog-currency {
+    background:#17121f !important;
+    color:#fff !important;
+    border:1px solid #49305f !important;
+    border-radius:11px !important;
   }
 
   #productGrid.products {
+    display:grid !important;
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
+    gap:11px !important;
   }
 
   #productGrid .product {
-    background:#0b120d !important;
-    border:1px solid #193d26 !important;
-    border-radius:13px !important;
+    background:linear-gradient(160deg,#1a1523,#100d17) !important;
+    border:1px solid #39264c !important;
+    border-radius:16px !important;
+    overflow:hidden;
+    box-shadow:0 6px 18px #0005 !important;
+  }
+
+  #productGrid .product img {
+    object-fit:contain;
+  }
+
+  #productGrid .product-body {
+    padding:10px !important;
+  }
+
+  #productGrid .product h3 {
+    color:#fff !important;
+    font-size:13px !important;
+  }
+
+  #productGrid .product .desc {
+    color:#aaa2b6 !important;
   }
 
   #productGrid .product .price {
-    color:#39ff00 !important;
+    color:#d8b4fe !important;
+    font-size:18px !important;
+    font-weight:900 !important;
   }
 
   #productGrid .product .buy {
-    background:linear-gradient(110deg,#a6ff00,#39d900) !important;
-    color:#071007 !important;
+    background:linear-gradient(110deg,#c084fc,#9333ea) !important;
+    color:#160b20 !important;
     border:0 !important;
+    border-radius:10px !important;
+    font-weight:900 !important;
+    box-shadow:0 4px 14px #9333ea35 !important;
+  }
+
+  #productGrid .product:hover {
+    border-color:#a855f7 !important;
+  }
+
+  .trust-strip {
+    background:#15111d !important;
+    border:1px solid #39264c !important;
+    border-radius:14px !important;
   }
 
   .mobile-bottom-nav {
@@ -2441,14 +2561,15 @@ background:
     right:0;
     display:grid;
     grid-template-columns:repeat(5,1fr);
-    padding:9px 5px calc(9px + env(safe-area-inset-bottom));
-    background:rgba(5,8,6,.97);
-    border-top:1px solid #193522;
-    box-shadow:0 -5px 20px #000;
+    padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(13,10,19,.97);
+    border-top:1px solid #49305f;
+    box-shadow:0 -8px 25px #0009;
+    backdrop-filter:blur(15px);
   }
 
   .mobile-bottom-nav a {
-    color:#ddd;
+    color:#aaa0b8;
     text-decoration:none;
     display:flex;
     flex-direction:column;
@@ -2456,16 +2577,15 @@ background:
     gap:4px;
   }
 
-  .mobile-bottom-nav a span {
-    font-size:23px;
-  }
+  .mobile-bottom-nav a span { font-size:22px; }
 
   .mobile-bottom-nav small {
     font-size:10px;
+    font-weight:700;
   }
 
   .mobile-bottom-nav a.active {
-    color:#39ff00;
+    color:#c084fc;
   }
 }
 
