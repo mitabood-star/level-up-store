@@ -189,7 +189,49 @@ button{cursor:pointer}
  .hero-art{min-height:185px;max-height:195px}
  .hero h1,.hero h2{font-size:29px}
 }
+/* LEVEL UP - Mobile Mascot */
+@media(max-width:720px){
 
+.site-header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ overflow:visible;
+}
+
+.header-main{
+ position:relative;
+ overflow:visible;
+}
+
+.brand{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:150px;
+ height:150px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ z-index:2;
+ pointer-events:none;
+}
+
+.brand-logo-img{
+ width:150px;
+ height:150px;
+ max-width:none;
+ object-fit:contain;
+ filter:drop-shadow(0 8px 12px #000);
+}
+
+.header-actions{
+ position:relative;
+ z-index:3;
+}
+
+}
 </style>
 </head>
 <body>
