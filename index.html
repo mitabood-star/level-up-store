@@ -2330,6 +2330,152 @@ background:
   #productGrid .product .buy{min-height:36px!important;font-size:11px!important;padding:7px 5px!important}
 }
 
+/* LEVEL UP MOBILE APP DESIGN */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media(max-width:700px) {
+  body {
+    background:#030504 !important;
+    padding-bottom:85px !important;
+  }
+
+  .top-header {
+    position:sticky !important;
+    top:0;
+    z-index:900;
+    background:#030504 !important;
+    border-bottom:1px solid #18301f;
+  }
+
+  .top-links,.top-menu {
+    display:none !important;
+  }
+
+  .logo {
+    color:white !important;
+  }
+
+  .logo span {
+    color:#39ff00 !important;
+  }
+
+  .hero {
+    display:none !important;
+  }
+
+  .premium-home {
+    width:94% !important;
+    margin:12px auto !important;
+  }
+
+  .premium-services {
+    display:none !important;
+  }
+
+  #mobile-category-section {
+    width:94%;
+    margin:20px auto;
+  }
+
+  #mobile-category-section h2 {
+    display:none;
+  }
+
+  .mobile-category-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .mobile-category-grid button {
+    background:linear-gradient(145deg,#101b13,#050805);
+    border:1px solid #193522;
+    border-radius:15px;
+    padding:10px 3px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+
+  .mobile-category-grid img {
+    width:34px;
+    height:34px;
+    object-fit:contain;
+  }
+
+  .mobile-category-grid span {
+    font-size:10px;
+    font-weight:bold;
+  }
+
+  #productGrid.products {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+
+  #productGrid .product {
+    background:#0b120d !important;
+    border:1px solid #193d26 !important;
+    border-radius:13px !important;
+  }
+
+  #productGrid .product .price {
+    color:#39ff00 !important;
+  }
+
+  #productGrid .product .buy {
+    background:linear-gradient(110deg,#a6ff00,#39d900) !important;
+    color:#071007 !important;
+    border:0 !important;
+  }
+
+  .mobile-bottom-nav {
+    position:fixed;
+    z-index:1200;
+    bottom:0;
+    left:0;
+    right:0;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(5,8,6,.97);
+    border-top:1px solid #193522;
+    box-shadow:0 -5px 20px #000;
+  }
+
+  .mobile-bottom-nav a {
+    color:#ddd;
+    text-decoration:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+  }
+
+  .mobile-bottom-nav a span {
+    font-size:23px;
+  }
+
+  .mobile-bottom-nav small {
+    font-size:10px;
+  }
+
+  .mobile-bottom-nav a.active {
+    color:#39ff00;
+  }
+}
+
+@media(min-width:701px) {
+  #mobile-category-section,
+  .mobile-bottom-nav {
+    display:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2393,30 +2539,38 @@ background:
 </div>
   
 </section>
-  <section style="width:92%;max-width:1150px;margin:25px auto;text-align:center">
-<h2 style="color:#39e875;margin-bottom:18px">🎮 اختر القسم</h2>
-
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-
-<button onclick="document.getElementById('category').value='games';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('products').scrollIntoView({behavior:'smooth'})" style="padding:0;border:1px solid #39e875;border-radius:14px;overflow:hidden;background:#111">
-<img src="04-shared-accounts.jpg" style="width:100%;display:block">
-</button>
-
-<button onclick="document.getElementById('category').value='shared';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('products').scrollIntoView({behavior:'smooth'})" style="padding:0;border:1px solid #39e875;border-radius:14px;overflow:hidden;background:#111">
-<img src="03-xbox-games.jpg" style="width:100%;display:block">
-</button>
-
-<button onclick="document.getElementById('category').value='pass';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('products').scrollIntoView({behavior:'smooth'})" style="padding:0;border:1px solid #39e875;border-radius:14px;overflow:hidden;background:#111">
-<img src="02-game-pass.jpg" style="width:100%;display:block">
-</button>
-
-<button onclick="document.getElementById('category').value='cards';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('products').scrollIntoView({behavior:'smooth'})" style="padding:0;border:1px solid #39e875;border-radius:14px;overflow:hidden;background:#111">
-<img src="01-digital-cards.jpg" style="width:100%;display:block">
+  
 </button>
 
 </div>
 </section>
-  
+ <section id="mobile-category-section">
+  <h2>🎮 اختر القسم</h2>
+
+  <div class="mobile-category-grid">
+
+    <button onclick="filterMobile('cards')">
+      <img src="01-digital-cards.jpg" alt="بطاقات رقمية">
+      <span>بطاقات رقمية</span>
+    </button>
+
+    <button onclick="filterMobile('games')">
+      <img src="03-xbox-games.jpg" alt="ألعاب Xbox">
+      <span>ألعاب Xbox</span>
+    </button>
+
+    <button onclick="filterMobile('pass')">
+      <img src="02-game-pass.jpg" alt="Game Pass">
+      <span>Game Pass</span>
+    </button>
+
+    <button onclick="filterMobile('shared')">
+      <img src="04-shared-accounts.jpg" alt="حسابات مشتركة">
+      <span>حسابات مشتركة</span>
+    </button>
+
+  </div>
+ </section> 
 <section class="wrap section" id="products">
 
   <div class="catalog-heading">
