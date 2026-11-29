@@ -189,7 +189,8 @@ button{cursor:pointer}
  .hero-art{min-height:185px;max-height:195px}
  .hero h1,.hero h2{font-size:29px}
 }
-/* LEVEL UP - Mobile Mascot */
+
+/* LEVEL UP - Fixed Mobile Mascot */
 @media(max-width:720px){
 
 .site-header{
@@ -197,6 +198,7 @@ button{cursor:pointer}
  top:0;
  z-index:50;
  overflow:visible;
+ backdrop-filter:none;
 }
 
 .header-main{
@@ -205,7 +207,7 @@ button{cursor:pointer}
 }
 
 .brand{
- position:absolute;
+ position:fixed;
  left:50%;
  top:0;
  transform:translateX(-50%);
@@ -233,6 +235,7 @@ button{cursor:pointer}
 }
 
 }
+ 
 </style>
 </head>
 <body>
