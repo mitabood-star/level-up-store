@@ -207,22 +207,23 @@ button{cursor:pointer}
 .brand{
  position:absolute;
  left:50%;
- top:50%;
- transform:translate(-50%,-50%);
- width:150px;
- height:150px;
+ top:0;
+ transform:translateX(-50%);
+ width:210px;
+ height:210px;
  display:flex;
  justify-content:center;
- align-items:center;
+ align-items:flex-start;
  z-index:2;
  pointer-events:none;
 }
 
 .brand-logo-img{
- width:150px;
- height:150px;
+ width:210px;
+ height:210px;
  max-width:none;
  object-fit:contain;
+ object-position:top center;
  filter:drop-shadow(0 8px 12px #000);
 }
 
