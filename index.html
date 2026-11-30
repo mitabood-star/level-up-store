@@ -190,32 +190,20 @@ button{cursor:pointer}
  .hero h1,.hero h2{font-size:29px}
 }
 
-/* LEVEL UP - Fixed Mobile Mascot */
+
+/* LEVEL UP - Mobile Mascot */
 @media(max-width:720px){
 
-.site-header{
- position:sticky;
- top:0;
- z-index:50;
- overflow:visible;
- backdrop-filter:none;
-}
-
-.header-main{
- position:relative;
- overflow:visible;
-}
-
 .brand{
- position:fixed;
+ position:absolute;
  left:50%;
- top:0;
- transform:translateX(-50%);
+ top:50%;
+ transform:translate(-50%,-50%);
  width:210px;
  height:210px;
  display:flex;
  justify-content:center;
- align-items:flex-start;
+ align-items:center;
  z-index:2;
  pointer-events:none;
 }
@@ -225,7 +213,7 @@ button{cursor:pointer}
  height:210px;
  max-width:none;
  object-fit:contain;
- object-position:top center;
+ object-position:center;
  filter:drop-shadow(0 8px 12px #000);
 }
 
@@ -233,7 +221,7 @@ button{cursor:pointer}
  position:relative;
  z-index:3;
 }
-
+ 
 }
  
 </style>
